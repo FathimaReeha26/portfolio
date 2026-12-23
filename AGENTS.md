@@ -20,14 +20,14 @@ These are the failures that matter most. Full detail lives in the reference file
 1. One theme: black `night` page, `snow` text. There is no light mode.
 2. Three reds with separate jobs. `crimson` is a fill and only ever carries `snow` text. `blood` is for display lettering of 24px and up on black. `ember` is for small red text, rules, and focus on black. Never put red text on `crimson`.
 3. Crimson runs edge to edge in two places: the hero (`band`) and the project tiles (`sheet`). The footer is black under a thin red `hairline`.
-4. Surfaces are flat: no shadows, no glass. Gradients are limited to the crimson utilities, the brush disc, the white toolkit panel, and photo fades.
+4. Surfaces are flat: no shadows, no glass. Gradients are limited to the crimson utilities, the brush disc, the system design card, and photo fades.
 5. Type roles are fixed per section; see the table in `DESIGN.md`. The poster lettering is `BladeText` (vector shapes, A to Z), always with real text for screen readers. Body is Poppins.
 6. Projects display as tall rounded black tiles with artwork from `public/art` on the crimson sheet. Numbers only where a real sequence exists.
 7. Every interactive element has `hover`, `focus-visible`, `active`, and `disabled` states, plus `loading` and `error` where relevant.
 8. Color is never the only state indicator — pair it with text, an icon, a check mark, an underline, or an outline change.
 9. Labels are always visible. Placeholders never replace labels. Errors link to fields via `aria-invalid` and `aria-describedby`.
 10. Focus is a 3px `ember` outline with offset (`snow` on crimson surfaces), never removed, never a faint glow.
-11. Motion: one boot intro on every full page load (about 4–5s: ambient code, name reveal with post-reveal dot lap, handoff; visible Skip + Escape fast-forward, scroll lock, focus to main on exit; static under reduced motion; SSR poster, hidden without JS), hero chained after it, `once` scroll reveals. `useGSAP` with scope, SSR-safe, reverted on cleanup, reduced-motion guards with static final states, no production markers. Pass elements (never bare selector strings) to GSAP calls made in async/event callbacks. Content reads without JS.
+11. Motion: one boot intro on every full page load (about 3.8s; visible Skip + Escape, scroll lock, focus to main on exit; short static take under reduced motion; SSR poster, hidden without JS), hero released as it opens, then once-only reveals and a few loops. Everything that loops must stop with `MotionToggle` and reduced motion: check `motionOff()` first. `useGSAP` with scope, SSR-safe, reverted on cleanup, no production markers. Pass elements (never bare selector strings) to GSAP calls made in async/event callbacks. Content reads without JS.
 12. Decorative marks get `aria-hidden="true"`, never intercept pointer events, and never cover text, controls, or focus outlines.
 13. Respect `prefers-reduced-motion` in CSS and GSAP.
 14. Copy is plain, specific, confident. No invented facts, metrics, or publications.

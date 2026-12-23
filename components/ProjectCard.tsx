@@ -1,20 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
+import { Art } from "./Art";
+import { Tilt } from "./Tilt";
 
 /* Tall rounded tile, artwork above the text, with the "View project" link centred beneath it.
    The link stretches over the tile, so the whole card is clickable. */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative flex h-full flex-col items-center gap-3">
-      <div className="flex w-full flex-1 flex-col overflow-hidden rounded-[1.75rem] bg-night transition-colors duration-200 group-hover:bg-panel">
+    <Tilt className="group relative flex h-full flex-col items-center gap-3">
+      <div data-tilt className="tilt-light relative flex w-full flex-1 flex-col overflow-hidden rounded-[1.75rem] bg-night transition-colors duration-200 group-hover:bg-panel">
         <div className="aspect-[5/4] w-full overflow-hidden">
-          <Image
-            src={project.art}
+          <Art
+            name={project.art}
             width={400}
             height={320}
-            alt=""
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none"
           />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">
@@ -29,6 +29,6 @@ export function ProjectCard({ project }: { project: Project }) {
       >
         View project<span className="sr-only">: {project.title}</span>
       </Link>
-    </article>
+    </Tilt>
   );
 }

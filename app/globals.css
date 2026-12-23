@@ -165,21 +165,13 @@ html.js #folio-intro {
   visibility: visible;
 }
 
-/* The poster must render the intro's opening frame, not its finished
-   one: with motion allowed, first paint hides exactly what GSAP's
-   from/set tweens hide at hydration (name letters, dot, rule, typed
-   snippets), so the name never appears and then vanishes before its
-   reveal. Unlayered to beat utilities; reduced motion keeps the full
-   static poster for the static take. */
+/* First paint shows the intro's opening frame, not its finished one, so
+   the name never appears and then vanishes before its reveal. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js #folio-intro .folio-intro-letter,
-  html.js #folio-intro code[data-typed] {
+  html.js:not(.motion-off) #folio-intro :is([data-half], [data-full], [data-code]) {
     opacity: 0;
   }
-  html.js #folio-intro [data-dot] {
-    transform: scale(0);
-  }
-  html.js #folio-intro [data-rule] {
+  html.js:not(.motion-off) #folio-intro [data-rule] {
     transform: scaleX(0);
   }
 }
@@ -200,6 +192,133 @@ a[aria-disabled="true"] {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Motion ---- */
+
+/* Painted-on brush disc: Reveal runs --sweep from 0 to 100. */
+.disc-sweep {
+  mask-image: conic-gradient(from 230deg, #000 calc(var(--sweep, 100) * 1%), transparent calc(var(--sweep, 100) * 1.12%));
+}
+
+.ticker {
+  animation: ticker 42s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* System design: each step's signal runs 0.5s after the one above, so
+   it reads as one light travelling down the wire. */
+.sheet-glow {
+  background: radial-gradient(120% 60% at 0% 0%, rgba(165, 15, 5, 0.35), transparent 70%), var(--color-panel);
+}
+.flow-signal {
+  background: linear-gradient(transparent 20%, var(--snow));
+  transform: translateY(-101%);
+  animation: flow-signal 3.6s linear infinite backwards;
+}
+@keyframes flow-signal {
+  0% {
+    transform: translateY(-101%);
+  }
+  18%,
+  100% {
+    transform: translateY(101%);
+  }
+}
+.flow-ring {
+  opacity: 0;
+  animation: flow-ring 3.6s ease-out infinite;
+}
+@keyframes flow-ring {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.menu-in {
+  animation: menu-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.menu-item {
+  animation: menu-item 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Soft light under the mouse on project tiles. */
+.tilt-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), rgba(247, 243, 242, 0.13), transparent);
+}
+.group:hover .tilt-light::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tool-item:hover .tool-icon {
+    rotate: -8deg;
+    scale: 1.15;
+  }
+  .contact-row:hover .contact-icon {
+    background: var(--color-crimson);
+    border-color: var(--color-crimson);
+    rotate: -12deg;
+    scale: 1.12;
+  }
+}
+.tool-icon,
+.contact-icon {
+  transition: rotate 0.3s, scale 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* Paused by the visitor: nothing moves on its own, nothing stays hidden. */
+.art-still {
+  display: none;
+}
+html.motion-off .art-live {
+  display: none;
+}
+html.motion-off .art-still {
+  display: block;
+}
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+}
+html.motion-off [data-reveal] {
+  opacity: 1 !important;
+}
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -211,5 +330,16 @@ a[aria-disabled="true"] {
 
   html {
     scroll-behavior: auto;
+  }
+  .ticker,
+  .flow-signal,
+  .flow-ring {
+    animation: none;
+  }
+  .art-live {
+    display: none;
+  }
+  .art-still {
+    display: block;
   }
 }

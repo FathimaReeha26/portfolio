@@ -2,11 +2,14 @@ import { FileText, GraduationCap, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Art } from "@/components/Art";
 import { BrushPortrait } from "@/components/BrushPortrait";
 import { FlowCard } from "@/components/FlowCard";
 import { Hero } from "@/components/Hero";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { Reveal } from "@/components/Reveal";
+import { Ticker } from "@/components/Ticker";
+import { ToolIcon } from "@/components/ToolIcon";
 import { certificates } from "@/content/certificates";
 import { coursework, education } from "@/content/education";
 import { experience } from "@/content/experience";
@@ -24,6 +27,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-24 pb-20 sm:gap-32 sm:pb-24">
       <Hero />
+      <Ticker />
       <About />
       <Skills />
       <Education />
@@ -49,29 +53,29 @@ function Red({ children }: { children: ReactNode }) {
 }
 
 function About() {
-  const { about } = site.photos;
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
       className="wrap grid scroll-mt-20 items-center gap-10 md:grid-cols-2 md:gap-16"
     >
-      <Reveal>
-        <Image
-          src={about.src}
-          width={about.width}
-          height={about.height}
-          alt={`${site.shortName} in a black blazer, in black and white`}
+      <Reveal kind="wipe" className="overflow-hidden">
+        <Art
+          name="avatar-about"
+          width={440}
+          height={504}
+          alt={`Illustration of ${site.shortName} at her laptop`}
           className="w-full"
         />
       </Reveal>
       <Reveal>
-        <h2 id="about-heading" className={displayHeading}>
+        <h2 id="about-heading"
+          data-chars="" className={displayHeading}>
           About <Red>me</Red>
         </h2>
         <div className="mt-6 flex flex-col gap-4 text-md text-snow">
           {bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} data-lines="">{paragraph}</p>
           ))}
         </div>
       </Reveal>
@@ -83,7 +87,8 @@ function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-heading" className="wrap scroll-mt-20">
       <Reveal className="text-center">
-        <h2 id="skills-heading" className={displayHeading}>
+        <h2 id="skills-heading"
+          data-chars="" className={displayHeading}>
           <span className="-mb-[0.1em] block font-script text-[0.42em] leading-none text-blood normal-case">
             personal{" "}
           </span>
@@ -93,15 +98,19 @@ function Skills() {
       <div className="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <Reveal className="flex flex-col gap-4 text-md text-snow">
           {skillsText.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} data-lines="">{paragraph}</p>
           ))}
         </Reveal>
-        <Reveal>
-          <BrushPortrait
-            photo={site.photos.skills}
-            alt={`${site.shortName} smiling, against a red disc`}
-            className="mx-auto max-w-lg"
-          />
+        <Reveal kind="disc">
+          <BrushPortrait className="mx-auto max-w-lg">
+            <Image
+              src={site.photos.skills.src}
+              width={site.photos.skills.width}
+              height={site.photos.skills.height}
+              alt={`${site.shortName} smiling, against a red disc`}
+              className="h-[92%] w-auto max-w-none"
+            />
+          </BrushPortrait>
         </Reveal>
       </div>
     </section>
@@ -109,7 +118,6 @@ function Skills() {
 }
 
 function Education() {
-  const { education: photo } = site.photos;
   return (
     <section
       id="education"
@@ -117,18 +125,19 @@ function Education() {
       className="wrap grid scroll-mt-20 items-center gap-10 md:grid-cols-2 md:gap-16"
     >
       <div className="relative">
-        <Reveal className="flex justify-center">
-          <Image
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
-            alt={`${site.shortName} in a black blazer`}
+        <Reveal kind="left" className="flex justify-center">
+          <Art
+            name="avatar-education"
+            width={560}
+            height={524}
+            alt={`Illustration of ${site.shortName} in a graduation cap`}
             className="photo-fade w-full"
           />
         </Reveal>
         {/* The title crosses the figure's dark clothing, never her face. */}
         <Reveal className="absolute inset-x-0 bottom-[9%] text-center md:text-left">
-          <h2 id="education-heading" className={displayHeading}>
+          <h2 id="education-heading"
+          data-chars="" className={displayHeading}>
             <span className="-mb-[0.14em] block -skew-x-12 font-marker text-[0.46em] leading-none text-blood max-md:-ml-[4em] md:-ml-1">
               About{" "}
             </span>
@@ -139,15 +148,15 @@ function Education() {
       <Reveal className="flex flex-col gap-6 text-md text-snow">
         {education.map((item) => (
           <div key={item.degree} className="flex flex-col gap-3">
-            <p>
+            <p data-lines="">
               {item.degree} at {item.school}, <span className="tnum">{item.dates}</span>.
             </p>
             {item.details.map((detail) => (
-              <p key={detail}>{detail}</p>
+              <p key={detail} data-lines="">{detail}</p>
             ))}
           </div>
         ))}
-        {coursework.length > 0 && <p>Relevant coursework: {coursework.join(", ")}.</p>}
+        {coursework.length > 0 && <p data-lines="">Relevant coursework: {coursework.join(", ")}.</p>}
       </Reveal>
     </section>
   );
@@ -183,44 +192,41 @@ function Experience() {
       className="wrap grid scroll-mt-20 items-center gap-12 md:grid-cols-2 md:gap-16"
     >
       {/* Two stepped panels, one per entry, traced by a thin white line. */}
-      <Reveal className="mx-auto w-full max-w-lg md:mx-0">
-        <div className="relative aspect-[5/6]">
+      <div className="relative mx-auto aspect-[5/6] w-full max-w-lg md:mx-0">
+        <Reveal kind="draw" className="absolute inset-0">
           <svg
             aria-hidden="true"
             viewBox="0 0 100 120"
             preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full"
+            className="h-full w-full"
             fill="none"
             stroke="var(--snow)"
           >
             <path d="M1 0V77H33V119H92" vectorEffect="non-scaling-stroke" strokeWidth="1.5" />
           </svg>
-          <Image
-            src="/art/embedded.svg"
-            width={336}
-            height={410}
-            alt=""
-            className="absolute top-0 left-[7%] h-[60%] w-[56%] object-cover"
-          />
-          <Image
-            src="/art/hackathon.svg"
-            width={336}
-            height={410}
-            alt=""
-            className="absolute right-0 bottom-[4%] h-[60%] w-[56%] object-cover"
-          />
+        </Reveal>
+        <div data-float="26" className="absolute top-0 left-[7%] h-[60%] w-[56%]">
+          <Reveal kind="wipe" className="h-full overflow-hidden">
+            <Art name="embedded" width={336} height={410} className="h-full w-full object-cover" />
+          </Reveal>
         </div>
-      </Reveal>
+        <div data-float="-14" className="absolute right-0 bottom-[4%] h-[60%] w-[56%]">
+          <Reveal kind="wipe" delay={0.25} className="h-full overflow-hidden">
+            <Art name="hackathon" width={336} height={410} className="h-full w-full object-cover" />
+          </Reveal>
+        </div>
+      </div>
       <Reveal>
         <h2
           id="experience-heading"
+          data-chars=""
           className="font-block text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.02] font-bold text-snow uppercase"
         >
           Work <span className="block text-blood">Experience</span>
         </h2>
         <div className="mt-6 flex flex-col gap-8 text-md text-snow">
           {experience.map((item) => (
-            <div key={`${item.role}-${item.org}`}>
+            <div key={`${item.role}-${item.org}`} data-item="">
               <h3 className="font-semibold uppercase">{item.role}</h3>
               <p className="tnum text-ember">
                 {item.org}, {item.dates}
@@ -247,56 +253,72 @@ function RecentProject() {
       className="wrap grid scroll-mt-20 gap-14 md:grid-cols-2 md:gap-16"
     >
       <Reveal>
-        <h2 id="recent-heading" className={capsHeading}>
+        <h2 id="recent-heading"
+          data-chars="" className={capsHeading}>
           Recent <Red>project</Red>
         </h2>
         <div className="mt-6 flex flex-col gap-4 text-md text-snow">
           <h3 className="font-semibold uppercase">{project.title}</h3>
-          <p>{project.problem}</p>
+          <p data-lines="">{project.problem}</p>
           <h3 className="font-semibold uppercase">Approach</h3>
-          <p>{project.approach.join(" ")}</p>
+          <p data-lines="">{project.approach.join(" ")}</p>
         </div>
       </Reveal>
       <Reveal>
-        <h2 className={capsHeading}>
+        <h2 data-chars="" className={capsHeading}>
           System <Red>design</Red>
         </h2>
         <div className="mt-6">
-          <FlowCard stages={project.architecture} />
+          <FlowCard stages={project.architecture} notes={project.architectureNotes} />
         </div>
       </Reveal>
     </section>
   );
 }
 
+/* One card per skill group: crimson, black, and white. */
+const toolkitCards = [
+  { card: "sheet text-snow lg:col-span-5", list: "grid-cols-2" },
+  { card: "border border-line bg-panel text-snow lg:col-span-7", list: "grid-cols-2 sm:grid-cols-3" },
+  { card: "bg-snow text-night lg:col-span-12", list: "sm:grid-cols-3" },
+];
+
 function Toolkit() {
-  const tiles = skillGroups.flatMap((group) =>
-    group.items.map((name) => ({ name, group: group.group }))
-  );
   return (
-    <section aria-labelledby="toolkit-heading">
-      <Reveal className="wrap text-center">
-        <h2 id="toolkit-heading" className={capsHeading}>
+    <section aria-labelledby="toolkit-heading" className="wrap">
+      <Reveal className="text-center">
+        <h2 id="toolkit-heading" data-chars="" className={capsHeading}>
           Tools and <Red>skills</Red>
         </h2>
-        <p className="mt-3 font-caps text-sm text-snow sm:text-md">
+        <p data-lines="" className="mt-3 font-caps text-sm text-balance text-snow sm:text-md">
           The languages, tools, and habits I work with
         </p>
       </Reveal>
-      <div className="mt-10 rounded-[2.5rem] bg-linear-to-b from-[#e4e4e4] to-snow py-10 sm:rounded-[4rem] sm:py-14">
-        <ul className="wrap grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-          {tiles.map((tile) => (
-            <li
-              key={tile.name}
-              className="flex min-h-32 flex-col justify-between gap-6 rounded-lg bg-night p-3 sm:min-h-36 sm:p-4 xl:p-6"
-            >
-              <span className="text-xs text-ember sm:text-sm">{tile.group}</span>
-              <span className="font-display text-[clamp(0.95rem,4.9vw,1.25rem)] leading-none text-snow xl:text-[1.625rem]">
-                {tile.name}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <div className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-12">
+        {skillGroups.map((group, index) => {
+          const style = toolkitCards[index % toolkitCards.length];
+          const wide = index % toolkitCards.length === 2;
+          return (
+            <Reveal key={group.group} delay={index * 0.12} className={`rounded-[1.75rem] p-6 sm:p-8 ${style.card}`}>
+              <h3 className="font-display text-2xl leading-none">{group.group}</h3>
+              <ul className={`mt-8 grid gap-x-4 gap-y-8 ${style.list}`}>
+                {group.items.map((name) => (
+                  <li
+                    key={name}
+                    data-item=""
+                    className={`tool-item flex gap-4 ${wide ? "items-center sm:flex-col sm:items-start lg:flex-row lg:items-center" : "flex-col"}`}
+                  >
+                    <ToolIcon
+                      name={name}
+                      className={`tool-icon h-12 w-12 shrink-0 sm:h-14 sm:w-14 ${wide ? "text-crimson" : ""}`}
+                    />
+                    <span className="text-md leading-snug font-semibold">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
@@ -308,6 +330,7 @@ function Projects() {
       <Reveal className="wrap text-center">
         <h2
           id="projects-heading"
+          data-chars=""
           className="-skew-x-6 font-marker text-[clamp(1.75rem,3.6vw,2.75rem)] leading-tight text-snow uppercase"
         >
           <Red>Project</Red> work
@@ -370,10 +393,10 @@ function Contact() {
           </h2>
           <ul className="flex flex-col gap-3">
             {rows.map((row) => (
-              <li key={row.label} className="flex min-h-[44px] items-center gap-4 text-md text-snow sm:text-lg">
+              <li key={row.label} data-item="" className="contact-row flex min-h-[44px] items-center gap-4 text-md text-snow sm:text-lg">
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-snow"
+                  className="contact-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-snow"
                 >
                   {row.icon}
                 </span>
@@ -391,12 +414,17 @@ function Contact() {
             ))}
           </ul>
         </Reveal>
-        <Reveal className="mx-auto w-full max-w-lg text-center">
-          <BrushPortrait
-            photo={site.photos.contact}
-            alt={`${site.shortName} smiling, in black and white`}
-          />
-          <p className="mx-auto mt-2 max-w-sm text-md text-balance text-snow">{site.lookingFor}</p>
+        <Reveal kind="disc" className="mx-auto w-full max-w-lg text-center">
+          <BrushPortrait>
+            <Art
+              name="avatar-contact"
+              width={440}
+              height={480}
+              alt={`Illustration of ${site.shortName} waving hello`}
+              className="h-[88%] w-auto max-w-none"
+            />
+          </BrushPortrait>
+          <p data-lines="" className="mx-auto mt-2 max-w-sm text-md text-balance text-snow">{site.lookingFor}</p>
         </Reveal>
       </div>
     </section>

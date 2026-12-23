@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav } from "@/content/site";
+import { MotionToggle } from "./MotionToggle";
 
 /* Quiet close: a thin red line and the page links. */
 export function SiteFooter() {
@@ -19,6 +20,9 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
+        <div className="mt-2 flex justify-center">
+          <MotionToggle />
+        </div>
       </nav>
     </footer>
   );

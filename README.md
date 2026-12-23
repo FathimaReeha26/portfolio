@@ -63,9 +63,9 @@ never requires touching components.
 ## Photos
 
 Portraits live in `public/photos/` and are listed in `site.photos` in
-`content/site.ts`. All portraits except About must be
-cut-outs with a transparent background. Artwork in `public/art` is drawn by
-`node scripts/make-art.mjs`. When replacing one, update its width
+`content/site.ts`. The hero and red-disc photos must be
+cut-outs with a transparent background. The avatars and artwork in `public/art`
+are drawn by `node scripts/make-art.mjs`. When replacing one, update its width
 and height too.
 
 ## CV downloads

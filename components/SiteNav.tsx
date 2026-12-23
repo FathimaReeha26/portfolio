@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { MotionToggle } from "./MotionToggle";
+import { ScrollFx } from "./ScrollFx";
 import { nav, site } from "@/content/site";
 
 /* Poster top line: name on the left, email on the right, and one menu
@@ -49,12 +51,13 @@ export function SiteNav() {
             {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
           </button>
         </div>
+        <ScrollFx />
 
         {open && (
-          <div id="site-menu" className="absolute inset-x-0 top-full border-b border-line bg-night px-6 pt-4 pb-8 sm:px-[5vw]">
+          <div id="site-menu" className="menu-in absolute inset-x-0 top-full border-b border-line bg-night px-6 pt-4 pb-8 sm:px-[5vw]">
             <ul className="flex flex-col items-center gap-1">
-              {nav.map((item) => (
-                <li key={item.href}>
+              {nav.map((item, index) => (
+                <li key={item.href} className="menu-item" style={{ animationDelay: `${60 + index * 45}ms` }}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
@@ -64,7 +67,7 @@ export function SiteNav() {
                   </Link>
                 </li>
               ))}
-              <li className="pt-4">
+              <li className="menu-item pt-4" style={{ animationDelay: "340ms" }}>
                 <a
                   href={site.cvHref}
                   download="Fathima_Reeha_CV.pdf"
@@ -72,6 +75,9 @@ export function SiteNav() {
                 >
                   Download CV
                 </a>
+              </li>
+              <li className="menu-item" style={{ animationDelay: "385ms" }}>
+                <MotionToggle />
               </li>
             </ul>
           </div>

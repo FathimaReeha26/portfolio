@@ -76,8 +76,8 @@ const personSchema = {
 };
 
 /* Runs before first paint: marks JS availability, which reveals the
-   SSR intro poster. */
-const jsFlagScript = `document.documentElement.classList.add('js')`;
+   SSR intro poster, and restores the visitor's pause choice. */
+const jsFlagScript = `(function(c){c.add('js');try{if(localStorage.getItem('motion')==='off')c.add('motion-off')}catch(e){}})(document.documentElement.classList)`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

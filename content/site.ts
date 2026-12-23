@@ -25,14 +25,11 @@ export const site = {
   email: "reeha5622@gmail.com",
   // Downloadable PDF resume located at public/cv.pdf
   cvHref: "/cv.pdf",
-  /* Portraits in public/photos. All are transparent cut-outs
-     except `about`. */
+  /* The two real photos, transparent cut-outs in public/photos. Other
+     sections use the drawn avatars in public/art. */
   photos: {
     hero: { src: "/photos/reeha-hero.webp", width: 848, height: 1022 },
-    about: { src: "/photos/reeha-about.webp", width: 1107, height: 1269 },
     skills: { src: "/photos/reeha-skills.webp", width: 919, height: 1025 },
-    education: { src: "/photos/reeha-education.webp", width: 1122, height: 1025 },
-    contact: { src: "/photos/reeha-contact.webp", width: 830, height: 1000 },
   },
   lastUpdated: "2026-11-06",
   // Social links are omitted until real profile URLs are provided —

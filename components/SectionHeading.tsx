@@ -24,7 +24,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal className={`mb-8 sm:mb-10 ${align === "center" ? "text-center" : ""}`}>
-      <h2
+      <h2 data-chars=""
         id={id}
         className="relative inline-block font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-none text-snow uppercase"
       >

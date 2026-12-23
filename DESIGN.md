@@ -26,7 +26,7 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 | Role | Font | Usage |
 | --- | --- | --- |
 | Title | `BladeText` | Hero title and role, intro name. Vector letters drawn for this site, A to Z only, always paired with real text for screen readers |
-| Display | Italiana | About, Skills, Education headings (uppercase), item titles, tool tiles, menu |
+| Display | Italiana | About, Skills, Education headings (uppercase), item titles, skill group names, menu |
 | Caps | Cinzel | Hero intro text, project headings and tiles |
 | Block | Arial | Work experience heading |
 | Marker | Permanent Marker | "About" over Education, "Project work" |
@@ -34,7 +34,7 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 | Body/UI | Poppins | Everything else; tabular numerals for facts |
 
 - Scale: `12 / 14 / 16 / 20 / 26 / 36 / 48 / 64px`; hero and section titles are fluid with `clamp()`.
-- Italiana is thin: do not use it below 20px, except tool tiles on small phones.
+- Italiana is thin: do not use it below 20px.
 - Each heading gets at most one red moment, either an accent word or a script word.
 - Body measure stays under 70ch.
 
@@ -44,7 +44,7 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 - `poster` defines `--u`, the unit every hero measure is built from, so the poster keeps its proportions at any width.
 - `band` is the hero's crimson falloff; `sheet` is the diagonal crimson behind project tiles; `hairline` is the thin red divider.
 - `photo-fade` dissolves the foot of a photo into the page.
-- Radii: 4px chips, 6px controls, 10px boxes, 28px project tiles, 64px white panel. No shadows, no glass.
+- Radii: 4px chips, 6px controls, 10px boxes, 28px project tiles and cards. No shadows, no glass.
 
 ## 4. Components
 
@@ -54,8 +54,8 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 - **Experience:** two stepped artwork panels, one per entry, traced by a thin white line.
 - **Artwork:** `public/art`, drawn by `scripts/make-art.mjs`. Snow line work and `ember` accents over a crimson glow. Decorative, so `alt=""`. Every project needs an `art` file. No invented screenshots or numbers.
 - **Columns:** every two-column section uses equal halves with a 4rem gap, so all sections share one left edge and one centre line. The header uses the same `wrap` gutter.
-- **Recent project:** first entry in `content/projects.ts`, text left, `FlowCard` on the right: stages on a white card, stacked below 80rem.
-- **Toolkit:** dark tiles on a white rounded panel.
+- **Recent project:** first entry in `content/projects.ts`, text left, `FlowCard` on the right: one numbered row per step (icon, name, one plain line) on a single crimson wire, with a signal running down it.
+- **Toolkit:** one card per skill group (crimson, black, white), each skill an icon from `ToolIcon` with its name below or beside it.
 - **Certifications:** hidden until `content/certificates.ts` has entries.
 - **Section heading** (CV page): `title` plus optional `accent` or `script`, left or centred.
 - **Button:** primary is crimson fill with snow text; secondary is bordered; tertiary is an ember-underlined text button; destructive is danger fill with black text. 48px minimum, with hover, active, disabled, and loading states.
@@ -67,16 +67,20 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 
 ## 5. Photos
 
-`reeha-hero`, `reeha-skills`, `reeha-education`, and `reeha-contact` are transparent cut-outs; `reeha-contact` and `reeha-about` are black and white. The color photos share one skin tone, corrected for warm indoor light and measured from a daylight photo of the owner (midtone about 212, 161, 140). Match new photos to it. Paths and sizes live in `site.photos`. Crop above the event badge.
+Only two real photos are used: `reeha-hero` (hero) and `reeha-skills` (red disc), both transparent cut-outs with one skin tone, measured from a daylight photo of the owner (midtone about 212, 161, 140). Every other portrait is a drawn avatar from `scripts/make-art.mjs`: `avatar-about`, `avatar-education`, `avatar-contact`. Do not add more retouched photos. Paths and sizes live in `site.photos`. Crop above the event badge.
 
-## 6. Motion (GSAP)
+## 6. Motion
 
-1. **Boot intro** on every full page load, about 4–5 seconds: ambient code, the name letter by letter, the dot lap, the rule. Skippable by button, backdrop, or Escape; static under reduced motion; hidden without JS.
-2. **Hero**, chained after the intro: title and role rise inside masks, the rest fades up.
-3. **Scroll reveals**, once: short fade with a 14px rise.
-4. Hovers are 200ms CSS transitions.
+Motion is generous, but every piece plays once or can be paused.
 
-Use `useGSAP` with scope, clean up on unmount, and always animate *from* the final state so content reads without JS.
+1. **Boot intro** on every full page load, about 3.8 seconds: code streams past, the name slams together from two cut halves, one slash splits the screen open. Skippable by button, click, or Escape; a short static take under reduced motion; hidden without JS.
+2. **Hero**, released as the intro opens: the band wipes out from the middle, she rises from it, the lettering drops in letter by letter. Sparks drift behind her, and the layers separate slightly with the scroll and the mouse.
+3. **Scroll reveals** (`Reveal`), once each. Headings tumble in by letter (`data-chars`), paragraphs rise by line (`data-lines`), lists arrive in turn (`data-item`). Kinds: `up`, `left`, `right`, `wipe`, `draw`, `disc`.
+4. **Scroll-linked** (`ScrollFx`): reading line under the header, `data-float`, `data-turn`.
+5. **Loops:** the skills ticker, the system design signal, the sparks, and the CSS motion inside `public/art`.
+6. **Pointer:** project tiles lean toward the mouse, tool icons tip, contact icons tip.
+
+Rules: `MotionToggle` in the menu and footer pauses everything that loops, and the choice is remembered. Ask `motionOff()` before animating; it covers the switch and reduced motion. Artwork has a `-still` twin for both cases. Always animate *from* the final state so content reads without JS. One transform per wrapper.
 
 ## 7. Accessibility (WCAG 2.2 AA)
 
