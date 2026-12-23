@@ -11,9 +11,9 @@ Noir makes a personal site feel like a poster: high contrast, one color, and a r
 
 1. **Black page, white text.** One theme only.
 2. **Each red has a job.** `crimson` fills, `blood` letters large, `ember` writes small. No red on `crimson`.
-3. **Bands are events.** Crimson runs edge to edge behind the hero and the project tiles, nowhere else.
+3. **Bands are events.** Crimson runs edge to edge behind the hero, the skills ticker, and the project tiles, nowhere else.
 4. **One red moment per heading.** An accent word or a script word, not both.
-5. **Photos melt into the page.** Cut-out in the hero, faded foot elsewhere, no frames.
+5. **Photos melt into the page.** Real photos only in the hero and the Skills disc, no frames. Drawn avatars everywhere else.
 6. **Flat everywhere else.** Thin borders, small radii, no shadows or glass.
 
 ## Workflow

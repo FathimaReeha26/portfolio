@@ -19,7 +19,7 @@ These are the failures that matter most. Full detail lives in the reference file
 
 1. One theme: black `night` page, `snow` text. There is no light mode.
 2. Three reds with separate jobs. `crimson` is a fill and only ever carries `snow` text. `blood` is for display lettering of 24px and up on black. `ember` is for small red text, rules, and focus on black. Never put red text on `crimson`.
-3. Crimson runs edge to edge in two places: the hero (`band`) and the project tiles (`sheet`). The footer is black under a thin red `hairline`.
+3. Crimson runs edge to edge in three places: the hero (`band`), the skills ticker, and the project tiles (both `sheet`). The footer is black under a thin red `hairline`.
 4. Surfaces are flat: no shadows, no glass. Gradients are limited to the crimson utilities, the brush disc, the system design card, and photo fades.
 5. Type roles are fixed per section; see the table in `DESIGN.md`. The poster lettering is `BladeText` (vector shapes, A to Z), always with real text for screen readers. Body is Poppins.
 6. Projects display as tall rounded black tiles with artwork from `public/art` on the crimson sheet. Numbers only where a real sequence exists.
