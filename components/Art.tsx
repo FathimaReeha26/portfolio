@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ArtImage } from "./ArtImage";
 
 interface ArtProps {
   name: string;
@@ -14,8 +14,8 @@ interface ArtProps {
 export function Art({ name, width, height, alt = "", className = "" }: ArtProps) {
   return (
     <>
-      <Image src={`/art/${name}.svg`} width={width} height={height} alt={alt} className={`art-live ${className}`} />
-      <Image src={`/art/${name}-still.svg`} width={width} height={height} alt={alt} className={`art-still ${className}`} />
+      <ArtImage src={`/art/${name}.svg`} width={width} height={height} alt={alt} className={`art-live ${className}`} />
+      <ArtImage src={`/art/${name}-still.svg`} width={width} height={height} alt={alt} className={`art-still ${className}`} />
     </>
   );
 }

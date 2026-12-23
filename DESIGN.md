@@ -42,6 +42,7 @@ A black, poster-like portfolio: crimson studio light, a cut-out portrait standin
 
 - `wrap` sets the page gutter and 76rem maximum. Pages and sections apply it themselves so bands can run edge to edge.
 - `poster` defines `--u`, the unit every hero measure is built from, so the poster keeps its proportions at any width.
+- Pictures beside text use `fit-screen` with `--ratio`, and `--u` also depends on height, so nothing important is cut off on a short laptop. Check 1536x730 and 1280x585, the usable sizes of a 1080p laptop at 125% and 150% scaling.
 - `band` is the hero's crimson falloff; `sheet` is the diagonal crimson behind the project tiles, the skills ticker, and the Technical Skills card; `hairline` is the thin red divider.
 - `photo-fade` dissolves the foot of a photo into the page.
 - Radii: 4px chips, 6px controls, 10px boxes, 28px project tiles and cards. No shadows, no glass.

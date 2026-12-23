@@ -88,7 +88,7 @@ export function Hero() {
       {/* Poster: spaced title, crimson band, and the portrait standing in
           the band with her head breaking into the title. */}
       <div className="relative pt-[calc(2.5*var(--u))]">
-        <div aria-hidden="true" data-scroll="title" className="mx-auto w-[calc(74*var(--u))]">
+        <div aria-hidden="true" data-scroll="title" className="mx-auto w-[min(74vw,74rem)] max-sm:w-[calc(74*var(--u))]">
           <div data-depth="-26">
             <div
               data-title
