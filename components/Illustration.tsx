@@ -16,7 +16,7 @@ export function PulseMark({ className = "" }: MarkProps) {
     >
       <path
         d="M4 18 H38 L46 8 L54 26 L60 14 H116"
-        stroke="var(--amber)"
+        stroke="var(--ember)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"

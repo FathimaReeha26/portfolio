@@ -1,4 +1,4 @@
-/* WCAG contrast check for every foreground/background pair the Folio
+/* WCAG contrast check for every foreground/background pair the Noir
    site relies on. Run: npm run contrast. Exits non-zero if any required
    pair fails. */
 
@@ -62,56 +62,35 @@ function ratio(fg, bg) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const PAPER = "#FAF6EF";
-const INK = "#201A15";
-const AMBER = "#B45309";
-const AMBER_DEEP = "#8A3F06";
-const PINE = "#24473B";
-const SAND = "#ECE2CE";
-const LINE = "rgba(32, 26, 21, 0.16)";
-const SUCCESS = "#2E7D32";
-const DANGER = "#C62828";
-const PAPER_DIM = "rgba(250, 246, 239, 0.7)";
+// Keep in step with the @theme block in app/globals.css.
+const NIGHT = "#000000";
+const SNOW = "#F7F3F2";
+const SNOW_DIM = "rgba(247, 243, 242, 0.7)";
+const CRIMSON = "#A50F05";
+const CRIMSON_DEEP = "#7A0A04";
+const BLOOD = "#CC190B";
+const EMBER = "#FF3B2F";
+const PANEL = "#140C0C";
+const LINE = "rgba(247, 243, 242, 0.18)";
+const SUCCESS = "#86C989";
+const DANGER = "#FF9A92";
 
-const D_PAPER = "#171310";
-const D_INK = "#F5EEE3";
-const D_AMBER = "#E2953F";
-const D_AMBER_DEEP = "#C07F31";
-const D_SAND = "#262019";
-const D_LINE = "rgba(245, 238, 227, 0.16)";
-const D_SUCCESS = "#86C989";
-const D_DANGER = "#E78D8D";
-const CREAM = "#FAF6EF";
-const CREAM_DIM = "rgba(250, 246, 239, 0.85)";
-
-// min: enforced threshold. "report" means measured-and-documented only
+// min: enforced threshold. 0 means measured-and-documented only
 // (decorative use, never the sole carrier of meaning).
 const pairs = [
-  { name: "Body text on paper", fg: INK, bg: PAPER, min: 4.5 },
-  { name: "Body text on sand (tinted panels)", fg: INK, bg: SAND, min: 4.5 },
-  { name: "Paper on amber (primary buttons)", fg: PAPER, bg: AMBER, min: 4.5 },
-  { name: "Paper on amber-deep (hover states)", fg: PAPER, bg: AMBER_DEEP, min: 4.5 },
-  { name: "Paper on pine (footer, feature card)", fg: PAPER, bg: PINE, min: 4.5 },
-  { name: "Dim paper on pine (footer secondary)", fg: PAPER_DIM, bg: PINE, min: 4.5 },
-  { name: "Amber on paper (links, accents, focus ring)", fg: AMBER, bg: PAPER, min: 4.5 },
-  { name: "Amber-deep on paper (small amber text)", fg: AMBER_DEEP, bg: PAPER, min: 4.5 },
-  { name: "Paper on danger (destructive buttons)", fg: PAPER, bg: DANGER, min: 4.5 },
-  { name: "Danger on paper (error icons, required marks)", fg: DANGER, bg: PAPER, min: 3 },
-  { name: "Success on paper (success icons)", fg: SUCCESS, bg: PAPER, min: 3 },
-  { name: "Paper on ink (selected chips, dark buttons)", fg: PAPER, bg: INK, min: 4.5 },
-  { name: "Dark: body text on dark paper", fg: D_INK, bg: D_PAPER, min: 4.5 },
-  { name: "Dark: body text on dark sand", fg: D_INK, bg: D_SAND, min: 4.5 },
-  { name: "Dark: amber on dark paper (links, accents, focus)", fg: D_AMBER, bg: D_PAPER, min: 4.5 },
-  { name: "Dark: amber-deep on dark paper (small amber text)", fg: D_AMBER_DEEP, bg: D_PAPER, min: 4.5 },
-  { name: "Dark: dark text on amber (primary buttons)", fg: D_PAPER, bg: D_AMBER, min: 4.5 },
-  { name: "Dark: dark text on amber-deep (hover fills)", fg: D_PAPER, bg: D_AMBER_DEEP, min: 4.5 },
-  { name: "Dark: dark text on light ink (inverted buttons)", fg: D_PAPER, bg: D_INK, min: 4.5 },
-  { name: "Dark: cream on pine (footer, feature card)", fg: CREAM, bg: PINE, min: 4.5 },
-  { name: "Dark: dim cream on pine (footer secondary)", fg: CREAM_DIM, bg: PINE, min: 4.5 },
-  { name: "Dark: dark text on danger (destructive buttons)", fg: D_PAPER, bg: D_DANGER, min: 4.5 },
-  { name: "Dark: danger on dark paper (error icons)", fg: D_DANGER, bg: D_PAPER, min: 3 },
-  { name: "Dark: success on dark paper (success icons)", fg: D_SUCCESS, bg: D_PAPER, min: 3 },
-  { name: "Hairline borders on paper (decorative only)", fg: LINE, bg: PAPER, min: 0 },
+  { name: "Body text on black", fg: SNOW, bg: NIGHT, min: 4.5 },
+  { name: "Dim text on black", fg: SNOW_DIM, bg: NIGHT, min: 4.5 },
+  { name: "Body text on panel", fg: SNOW, bg: PANEL, min: 4.5 },
+  { name: "Ember on black (red text, links, focus ring)", fg: EMBER, bg: NIGHT, min: 4.5 },
+  { name: "Blood on black (display lettering, 24px and up)", fg: BLOOD, bg: NIGHT, min: 3 },
+  { name: "Ember on panel", fg: EMBER, bg: PANEL, min: 4.5 },
+  { name: "White on crimson (buttons, bands)", fg: SNOW, bg: CRIMSON, min: 4.5 },
+  { name: "White on crimson-deep (hover, band edges)", fg: SNOW, bg: CRIMSON_DEEP, min: 4.5 },
+  { name: "Black on white (selected chips)", fg: NIGHT, bg: SNOW, min: 4.5 },
+  { name: "Black on danger (destructive buttons)", fg: NIGHT, bg: DANGER, min: 4.5 },
+  { name: "Danger on black (error icons)", fg: DANGER, bg: NIGHT, min: 3 },
+  { name: "Success on black (success icons)", fg: SUCCESS, bg: NIGHT, min: 3 },
+  { name: "Hairline borders on black (decorative only)", fg: LINE, bg: NIGHT, min: 0 },
 ];
 
 let failures = 0;

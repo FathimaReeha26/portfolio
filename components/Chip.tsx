@@ -20,8 +20,8 @@ export function Chip({
   const classes =
     `inline-flex min-h-[44px] items-center gap-1.5 rounded-sm border px-3 py-1 text-sm font-medium transition-colors duration-200 ${
       selected
-        ? "border-ink bg-ink text-paper"
-        : "border-line bg-paper text-ink hover:border-ink"
+        ? "border-snow bg-snow text-night"
+        : "border-line bg-night text-snow hover:border-snow"
     } ${className}`.trim();
 
   if (!onSelect) {

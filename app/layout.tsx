@@ -1,23 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Cinzel, Italiana, Kaushan_Script, Permanent_Marker, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { IntroScreen } from "@/components/IntroScreen";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
-import { ThemeProvider } from "@/lib/theme";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
-const display = Fraunces({
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const caps = Cinzel({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-caps",
+  display: "swap",
+});
+
+const display = Italiana({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Inter({
+const script = Kaushan_Script({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-script",
+  display: "swap",
+});
+
+const marker = Permanent_Marker({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marker",
+  display: "swap",
+});
+
+const sans = Poppins({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -43,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171310",
+  themeColor: "#000000",
 };
 
 const personSchema = {
@@ -55,33 +75,29 @@ const personSchema = {
   sameAs: site.socials.map((social) => social.href),
 };
 
-/* Runs before first paint: marks JS availability (reveals the SSR
-   intro poster) and applies the theme — dark is the default and a
-   stored "light" choice is the only thing that prevents it. The
-   ThemeProvider takes over from here and keeps every tab in sync. */
-const themeInitScript = `(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('folio-theme');if(s!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('js','dark')}})();`;
+/* Runs before first paint: marks JS availability, which reveals the
+   SSR intro poster, and restores the visitor's pause choice. */
+const jsFlagScript = `(function(c){c.add('js');try{if(localStorage.getItem('motion')==='off')c.add('motion-off')}catch(e){}})(document.documentElement.classList)`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${display.variable} ${sans.variable} flex min-h-screen flex-col bg-paper font-sans text-ink antialiased`}
+        className={`${caps.variable} ${marker.variable} ${display.variable} ${script.variable} ${sans.variable} flex min-h-screen flex-col bg-night font-sans text-snow antialiased`}
       >
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[110] focus:rounded-md focus:bg-paper focus:px-4 focus:py-2 focus:text-md focus:text-ink"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[110] focus:rounded-md focus:bg-night focus:px-4 focus:py-2 focus:text-md focus:text-snow"
           >
             Skip to content
           </a>
           <IntroScreen />
           <SiteNav />
-          <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-6">
+          <main id="main-content" className="w-full flex-1 overflow-x-clip">
             {children}
           </main>
           <SiteFooter />
-        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

@@ -17,7 +17,7 @@ export function Input({ id, label, hint, error, required, ...rest }: InputProps)
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-semibold text-ink">
+      <label htmlFor={id} className="text-sm font-semibold text-snow">
         {label}
         {required && (
           <span aria-hidden="true" className="text-danger">
@@ -32,18 +32,18 @@ export function Input({ id, label, hint, error, required, ...rest }: InputProps)
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`w-full rounded-md border bg-paper px-4 py-3 text-md text-ink placeholder:text-ink/40 focus:border-amber ${
+        className={`w-full rounded-md border bg-night px-4 py-3 text-md text-snow placeholder:text-snow/40 focus:border-ember ${
           error ? "border-danger" : "border-line"
         }`}
         {...rest}
       />
       {hint && !error && (
-        <p id={hintId} className="text-sm text-ink">
+        <p id={hintId} className="text-sm text-snow">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="flex items-start gap-2 text-sm text-ink">
+        <p id={errorId} role="alert" className="flex items-start gap-2 text-sm text-snow">
           <CircleAlert aria-hidden="true" size={16} className="mt-1 shrink-0 text-danger" />
           <span>{error}</span>
         </p>

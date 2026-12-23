@@ -24,15 +24,15 @@ const base =
   "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-6 py-3 text-md font-semibold transition-colors duration-200 active:translate-y-px disabled:translate-y-0";
 
 const variants: Record<ButtonVariant, string> = {
-  // Paper on amber: high contrast; the brand moment for primary actions.
+  // Paper on red: high contrast; the brand moment for primary actions.
   primary:
-    "bg-amber text-paper hover:bg-amber-deep disabled:bg-sand disabled:text-ink/50",
+    "bg-crimson text-snow hover:bg-crimson-deep disabled:bg-panel disabled:text-snow/50",
   secondary:
-    "border border-line bg-paper text-ink hover:border-ink disabled:border-line disabled:text-ink/40",
+    "border border-line bg-night text-snow hover:border-snow disabled:border-line disabled:text-snow/40",
   tertiary:
-    "min-h-[44px] rounded-sm text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-amber-soft disabled:text-ink/40 disabled:no-underline",
+    "min-h-[44px] rounded-sm text-snow underline decoration-ember decoration-2 underline-offset-4 hover:bg-ember-soft disabled:text-snow/40 disabled:no-underline",
   destructive:
-    "bg-danger text-paper hover:brightness-95 disabled:bg-sand disabled:text-ink/50",
+    "bg-danger text-night hover:brightness-95 disabled:bg-panel disabled:text-snow/50",
 };
 
 export function Button({

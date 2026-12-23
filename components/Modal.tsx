@@ -67,7 +67,7 @@ export function Modal({ open, title, children, onClose, closeLabel = "Close dial
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-snow/60 p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -78,21 +78,21 @@ export function Modal({ open, title, children, onClose, closeLabel = "Close dial
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="w-full max-w-lg rounded-lg border border-line bg-paper p-8"
+        className="w-full max-w-lg rounded-lg border border-line bg-night p-8"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
+          <h2 className="font-display text-xl font-medium text-snow">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
             autoFocus
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-ink hover:bg-sand"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-snow hover:bg-panel"
           >
             <X aria-hidden="true" size={20} />
           </button>
         </div>
-        <div className="text-md text-ink">{children}</div>
+        <div className="text-md text-snow">{children}</div>
       </div>
     </div>,
     document.body

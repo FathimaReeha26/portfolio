@@ -3,7 +3,7 @@ interface SpinnerProps {
   label?: string;
 }
 
-/* Loading indicator: amber arc on a quiet track. Meaning is always
+/* Loading indicator: red arc on a quiet track. Meaning is always
    paired with adjacent loading text, never motion alone; the global
    reduced-motion rules freeze the spin while the label remains. */
 export function Spinner({ size = 20, label = "Loading" }: SpinnerProps) {
@@ -15,7 +15,7 @@ export function Spinner({ size = 20, label = "Loading" }: SpinnerProps) {
     >
       <span
         aria-hidden="true"
-        className="block animate-spin rounded-full border-2 border-line border-t-amber"
+        className="block animate-spin rounded-full border-2 border-line border-t-ember"
         style={{ width: size, height: size }}
       />
       <span className="sr-only">{label}</span>

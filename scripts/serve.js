@@ -18,6 +18,8 @@ const TYPES = {
   ".png": "image/png",
   ".json": "application/json",
   ".txt": "text/plain",
+  ".webp": "image/webp",
+  ".pdf": "application/pdf",
   ".woff2": "font/woff2",
 };
 

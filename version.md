@@ -14,7 +14,7 @@ Current release: **0.1.0** (source of truth: `version` in `package.json`).
 | TypeScript | ^5 |
 | Node (built and tested) | 24 (requires 20+) |
 
-Design system: Sketch (see `DESIGN.md`). Hosting target: Vercel (`output: "export"`).
+Design system: Noir (see `DESIGN.md`). Hosting target: Vercel (`output: "export"`).
 
 ## Releasing a new version
 

@@ -23,6 +23,8 @@ export interface ProjectResult {
 
 export interface Project {
   slug: string;
+  /* Name of the tile artwork in public/art, drawn by scripts/make-art.mjs. */
+  art: string;
   title: string;
   summary: string;
   problem: string;
@@ -32,6 +34,8 @@ export interface Project {
   areas: ProjectArea[];
   outcome: string;
   architecture: string[][];
+  /* One plain line per architecture step, for the home page. */
+  architectureNotes?: Record<string, string>;
   results: ProjectResult[];
   learnings?: string[];
   links?: ProjectLink[];
@@ -40,6 +44,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "syncura-icu-risk-monitoring",
+    art: "syncura",
     title: "SynCura – Explainable ICU Risk Monitoring",
     summary:
       "AI-based ICU risk monitoring that predicts early patient risk from clinical data and raises real-time alerts.",
@@ -60,6 +65,14 @@ export const projects: Project[] = [
       ["Risk prediction", "Explanations"],
       ["Real-time alerts", "Monitoring"],
     ],
+    architectureNotes: {
+      "Clinical data": "Patient readings, starting with heartbeat",
+      "Data cleaning": "Cleaned and prepared for modeling",
+      "Risk prediction": "A model looks for early warning signs",
+      Explanations: "Shows the reasons behind each prediction",
+      "Real-time alerts": "Care teams get a timely warning",
+      Monitoring: "Keeps watching the patient continuously",
+    },
     results: [
       { label: "Status", display: "In development" },
       { label: "Focus", display: "Early risk prediction from clinical data" },
@@ -67,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     slug: "home-automation-system",
+    art: "home-automation",
     title: "Home Automation System",
     summary:
       "Automated control and monitoring for home lighting, appliances, and security.",
@@ -91,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "railway-management-system",
+    art: "railway",
     title: "Railway Management System",
     summary:
       "Ticket booking, train scheduling, and passenger management that automates railway operations.",
@@ -116,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "face-detection",
+    art: "face-detection",
     title: "Face Detection",
     summary:
       "Face detection application in Python using OpenCV that identifies human faces in images and real-time webcam video.",

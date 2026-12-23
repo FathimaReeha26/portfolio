@@ -8,8 +8,15 @@ export interface SocialLink {
 
 export const site = {
   name: "Fathima Reeha T.A",
+  /* Poster line under the hero portrait. Letters A to Z only. */
+  role: "CSE Undergraduate",
+  location: "Kerala, India",
+  lookingFor:
+    "I am looking for opportunities to apply my skills to real-world challenges.",
   shortName: "Fathima Reeha",
   tagline: "CSE undergraduate building explainable AI for healthcare",
+  /* First line under the hero role; the role above already says CSE. */
+  heroLine: "Building explainable AI for healthcare",
   supportingLine:
     "Third-year engineering student working in Python, machine learning, and data — based in Kerala, India.",
   degree: "B.E. in Computer Science and Engineering",
@@ -18,6 +25,12 @@ export const site = {
   email: "reeha5622@gmail.com",
   // Downloadable PDF resume located at public/cv.pdf
   cvHref: "/cv.pdf",
+  /* The two real photos, transparent cut-outs in public/photos. Other
+     sections use the drawn avatars in public/art. */
+  photos: {
+    hero: { src: "/photos/reeha-hero.webp", width: 848, height: 1022 },
+    skills: { src: "/photos/reeha-skills.webp", width: 919, height: 1025 },
+  },
   lastUpdated: "2026-11-06",
   // Social links are omitted until real profile URLs are provided —
   // no placeholder links are shown.
@@ -61,7 +74,9 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Education", href: "/#education" },
   { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
   { label: "Contact", href: "/#contact" },
 ];
