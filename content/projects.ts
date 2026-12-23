@@ -23,6 +23,8 @@ export interface ProjectResult {
 
 export interface Project {
   slug: string;
+  /* Tile artwork in public/art, drawn by scripts/make-art.mjs. */
+  art: string;
   title: string;
   summary: string;
   problem: string;
@@ -40,6 +42,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "syncura-icu-risk-monitoring",
+    art: "/art/syncura.svg",
     title: "SynCura – Explainable ICU Risk Monitoring",
     summary:
       "AI-based ICU risk monitoring that predicts early patient risk from clinical data and raises real-time alerts.",
@@ -67,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: "home-automation-system",
+    art: "/art/home-automation.svg",
     title: "Home Automation System",
     summary:
       "Automated control and monitoring for home lighting, appliances, and security.",
@@ -91,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     slug: "railway-management-system",
+    art: "/art/railway.svg",
     title: "Railway Management System",
     summary:
       "Ticket booking, train scheduling, and passenger management that automates railway operations.",
@@ -116,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "face-detection",
+    art: "/art/face-detection.svg",
     title: "Face Detection",
     summary:
       "Face detection application in Python using OpenCV that identifies human faces in images and real-time webcam video.",

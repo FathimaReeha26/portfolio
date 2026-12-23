@@ -19,23 +19,23 @@ export const metadata: Metadata = {
    public/cv.pdf and point site.cvHref at "/cv.pdf" (see README). */
 export default function CvPage() {
   return (
-    <div className="flex flex-col gap-12 py-12">
+    <div className="wrap flex flex-col gap-12 py-12">
       <header className="flex max-w-3xl flex-col gap-2">
-        <h1 className="font-display text-3xl font-medium text-ink sm:text-4xl">
+        <h1 className="font-display text-3xl font-medium text-snow sm:text-4xl">
           Curriculum vitae
         </h1>
-        <p className="font-display text-xl italic text-ink">{site.name}</p>
-        <p className="tnum text-sm text-ink">
+        <p className="font-display text-xl text-snow">{site.name}</p>
+        <p className="tnum text-sm text-snow">
           {site.degree}, {site.school}, Class of {site.graduation}
         </p>
-        <p className="tnum text-sm text-ink">{site.email}</p>
+        <p className="tnum text-sm text-snow">{site.email}</p>
       </header>
 
       <div className="flex flex-wrap items-center gap-4">
         <a
           href="/cv.pdf"
           download="Fathima_Reeha_CV.pdf"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-amber px-5 py-2.5 text-md font-semibold text-paper transition-colors duration-200 hover:bg-amber-deep focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-crimson px-5 py-2.5 text-md font-semibold text-snow transition-colors duration-200 hover:bg-crimson-deep focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ember"
         >
           <Download aria-hidden="true" size={18} />
           Download PDF version
@@ -44,7 +44,7 @@ export default function CvPage() {
           href="/cv.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line bg-paper px-5 py-2.5 text-md font-semibold text-ink transition-colors duration-200 hover:border-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line bg-night px-5 py-2.5 text-md font-semibold text-snow transition-colors duration-200 hover:border-snow focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ember"
         >
           <ExternalLink aria-hidden="true" size={18} />
           View full PDF
@@ -57,12 +57,12 @@ export default function CvPage() {
           {education.map((item) => (
             <Reveal key={item.degree}>
               <Card variant="default">
-                <h3 className="font-display text-lg font-medium text-ink">{item.degree}</h3>
-                <p className="mt-1 text-md text-ink">
+                <h3 className="font-display text-xl leading-tight text-snow">{item.degree}</h3>
+                <p className="mt-1 text-md text-snow">
                   {item.school},{" "}
                   <span className="tnum text-sm">{item.dates}</span>
                 </p>
-                <ul className="mt-2 flex list-disc flex-col gap-1 pl-6 text-md text-ink marker:text-amber">
+                <ul className="mt-2 flex list-disc flex-col gap-1 pl-6 text-md text-snow marker:text-ember">
                   {item.details.map((detail, index) => (
                     <li key={index}>{detail}</li>
                   ))}
@@ -80,12 +80,12 @@ export default function CvPage() {
             {experience.map((item) => (
               <Reveal key={`${item.role}-${item.org}`}>
                 <Card variant="default">
-                  <h3 className="font-display text-lg font-medium text-ink">{item.role}</h3>
-                  <p className="mt-1 text-md text-ink">
+                  <h3 className="font-display text-xl leading-tight text-snow">{item.role}</h3>
+                  <p className="mt-1 text-md text-snow">
                     {item.org},{" "}
                     <span className="tnum text-sm">{item.dates}</span>
                   </p>
-                  <ul className="mt-2 flex list-disc flex-col gap-1 pl-6 text-md text-ink marker:text-amber">
+                  <ul className="mt-2 flex list-disc flex-col gap-1 pl-6 text-md text-snow marker:text-ember">
                     {item.bullets.map((bullet, index) => (
                       <li key={index}>{bullet}</li>
                     ))}
@@ -102,7 +102,7 @@ export default function CvPage() {
         <div className="flex flex-col gap-6">
           {skillGroups.map((group) => (
             <div key={group.group}>
-              <h3 className="mb-2 text-md font-semibold text-ink">
+              <h3 className="mb-2 text-md font-semibold text-snow">
                 {group.group}
               </h3>
               <ul className="flex flex-wrap gap-2">
@@ -116,10 +116,10 @@ export default function CvPage() {
           ))}
           {coursework.length > 0 && (
             <div>
-              <h3 className="mb-2 text-md font-semibold text-ink">
+              <h3 className="mb-2 text-md font-semibold text-snow">
                 Relevant coursework
               </h3>
-              <p className="tnum text-sm text-ink">{coursework.join(", ")}</p>
+              <p className="tnum text-sm text-snow">{coursework.join(", ")}</p>
             </div>
           )}
         </div>
@@ -128,7 +128,7 @@ export default function CvPage() {
       {awards.length > 0 && (
         <section aria-labelledby="cv-achievements">
           <SectionHeading id="cv-achievements" title="Achievements" />
-          <ul className="flex list-disc flex-col gap-2 pl-6 text-md text-ink marker:text-amber">
+          <ul className="flex list-disc flex-col gap-2 pl-6 text-md text-snow marker:text-ember">
             {awards.map((award) => (
               <li key={award}>{award}</li>
             ))}
@@ -139,7 +139,7 @@ export default function CvPage() {
       {publications.length > 0 && (
         <section aria-labelledby="cv-publications">
           <SectionHeading id="cv-publications" title="Publications" />
-          <ul className="flex list-disc flex-col gap-2 pl-6 text-md text-ink marker:text-amber">
+          <ul className="flex list-disc flex-col gap-2 pl-6 text-md text-snow marker:text-ember">
             {publications.map((publication) => (
               <li key={publication.citation}>{publication.citation}</li>
             ))}

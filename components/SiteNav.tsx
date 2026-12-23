@@ -5,11 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
-/* Quiet top bar: wordmark with an amber full stop, text links with an
-   amber underline on hover, current page underlined and semibold plus
-   aria-current — more than color. Mobile collapses to a disclosure menu. */
+/* Poster top line: name on the left, email on the right, and one menu
+   button that opens the page links at every screen size. */
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -25,111 +23,60 @@ export function SiteNav() {
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open ]);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Link
-          href="/"
-          className="flex min-h-[44px] items-center font-display text-lg font-semibold text-ink"
-        >
-          {site.shortName}<span aria-hidden="true" className="text-amber">.</span>
-        </Link>
-
-        <ul className="hidden items-center gap-7 md:flex">
-          {nav.map((item) => {
-            const isPage = !item.href.includes("#") && pathname === item.href;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={(e) => {
-                    if (pathname === "/" && item.href.includes("#")) {
-                      const hash = item.href.split("#")[1];
-                      const el = document.getElementById(hash);
-                      if (el) {
-                        e.preventDefault();
-                        el.scrollIntoView({ behavior: "smooth" });
-                        history.pushState(null, "", `#${hash}`);
-                      }
-                    }
-                  }}
-                  aria-current={isPage ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center text-md transition-colors duration-200 ${
-                    isPage
-                      ? "font-semibold text-ink underline decoration-amber decoration-2 underline-offset-8"
-                      : "text-ink hover:text-amber-deep hover:underline hover:decoration-amber hover:decoration-2 hover:underline-offset-8"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-          <li>
-            <a
-              href={site.cvHref}
-              download="Fathima_Reeha_CV.pdf"
-              className="flex min-h-[44px] items-center rounded-md bg-ink px-5 text-md font-semibold text-paper transition-colors duration-200 hover:bg-amber-deep"
-            >
-              Download CV
-            </a>
-          </li>
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+    <header className="sticky top-0 z-40 bg-night">
+      <nav aria-label="Primary" className="relative">
+        <div className="wrap flex items-center gap-4 py-2 text-sm text-snow">
+          <Link href="/" className="flex min-h-[44px] items-center uppercase">
+            {site.name}
+          </Link>
+          <a
+            href={`mailto:${site.email}`}
+            className="ml-auto hidden min-h-[44px] items-center underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:decoration-ember sm:flex"
+          >
+            {site.email}
+          </a>
           <button
             type="button"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-line text-ink md:hidden"
+            className="-mr-3 ml-auto flex min-h-[44px] min-w-[44px] items-center justify-center text-snow transition-colors duration-200 hover:text-ember sm:ml-0"
           >
             {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
           </button>
         </div>
-      </nav>
 
-      {open && (
-        <div id="mobile-menu" className="border-t border-line px-6 py-4 md:hidden">
-          <ul className="flex flex-col gap-1">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={(e) => {
-                    setOpen(false);
-                    if (pathname === "/" && item.href.includes("#")) {
-                      const hash = item.href.split("#")[1];
-                      const el = document.getElementById(hash);
-                      if (el) {
-                        e.preventDefault();
-                        el.scrollIntoView({ behavior: "smooth" });
-                        history.pushState(null, "", `#${hash}`);
-                      }
-                    }
-                  }}
-                  className="flex min-h-[44px] items-center rounded-md px-2 text-md text-ink hover:bg-sand"
+        {open && (
+          <div id="site-menu" className="absolute inset-x-0 top-full border-b border-line bg-night px-6 pt-4 pb-8 sm:px-[5vw]">
+            <ul className="flex flex-col items-center gap-1">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[48px] items-center font-display text-2xl text-snow uppercase transition-colors duration-200 hover:text-ember"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-4">
+                <a
+                  href={site.cvHref}
+                  download="Fathima_Reeha_CV.pdf"
+                  className="flex min-h-[48px] items-center rounded-md bg-crimson px-6 text-md font-semibold text-snow transition-colors duration-200 hover:bg-crimson-deep"
                 >
-                  {item.label}
-                </Link>
+                  Download CV
+                </a>
               </li>
-            ))}
-            <li className="pt-2">
-              <a
-                href={site.cvHref}
-                download="Fathima_Reeha_CV.pdf"
-                className="flex min-h-[44px] items-center justify-center rounded-md bg-ink px-5 text-md font-semibold text-paper"
-              >
-                Download CV
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+            </ul>
+          </div>
+        )}
+      </nav>
     </header>
   );
 }

@@ -4,13 +4,13 @@ interface ArchitectureDiagramProps {
 }
 
 /* Crisp architecture diagram as inline SVG: ink stage boxes with
-   amber flow arrows. Every box is labeled in the SVG and the full
+   red flow arrows. Every box is labeled in the SVG and the full
    flow is repeated as list text below, so the diagram is never the
    only carrier of the information. */
 export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps) {
-  const boxWidth = 150;
+  const boxWidth = 176;
   const boxHeight = 52;
-  const gapX = 56;
+  const gapX = 48;
   const gapY = 16;
   const pad = 16;
 
@@ -31,7 +31,7 @@ export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps)
 
   return (
     <figure className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-lg border border-line bg-paper p-4">
+      <div className="overflow-x-auto rounded-lg border border-line bg-night p-4">
         <svg
           role="img"
           aria-label={`${title}: ${stages.map((boxes) => boxes.join(", ")).join(" leading to ")}`}
@@ -46,8 +46,8 @@ export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps)
                 width={boxWidth}
                 height={boxHeight}
                 rx={12}
-                fill="var(--paper)"
-                stroke="var(--ink)"
+                fill="var(--night)"
+                stroke="var(--snow)"
                 strokeWidth={1.5}
               />
               <text
@@ -55,7 +55,7 @@ export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps)
                 y={box.y + boxHeight / 2 + 5}
                 textAnchor="middle"
                 fontSize={13}
-                fill="var(--ink)"
+                fill="var(--snow)"
                 fontFamily="var(--font-sans)"
               >
                 {box.label.length > 22 ? `${box.label.slice(0, 21)}…` : box.label}
@@ -79,14 +79,14 @@ export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps)
                         y1={fromY}
                         x2={toX - 8}
                         y2={toY}
-                        stroke="var(--amber)"
+                        stroke="var(--ember)"
                         strokeWidth={2.5}
                         strokeLinecap="round"
                       />
                       <path
                         d={`M ${toX - 8} ${toY - 6} L ${toX} ${toY} L ${toX - 8} ${toY + 6}`}
                         fill="none"
-                        stroke="var(--amber)"
+                        stroke="var(--ember)"
                         strokeWidth={2.5}
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -100,10 +100,10 @@ export function ArchitectureDiagram({ stages, title }: ArchitectureDiagramProps)
       <figcaption className="sr-only">
         {stages.map((boxes, i) => `Stage ${i + 1}: ${boxes.join(", ")}`).join(". ")}
       </figcaption>
-      <ol className="flex flex-col gap-2 text-md text-ink">
+      <ol className="flex flex-col gap-2 text-md text-snow">
         {stages.map((boxes, i) => (
           <li key={i} className="flex gap-3">
-            <span aria-hidden="true" className="tnum text-sm font-semibold text-amber-deep">
+            <span aria-hidden="true" className="tnum text-sm font-semibold text-ember">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span>{boxes.join(" → ")}</span>

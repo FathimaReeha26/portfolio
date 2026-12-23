@@ -1,137 +1,97 @@
-# Folio Design System
+# Noir Design System
 
-Folio is an editorial portfolio system: warm paper, confident serif headlines, one amber accent, quiet bordered surfaces, generous whitespace. It should read as a well-printed folio — credible to recruiters, personal without being cute, structured without feeling templated.
-
-Use this file as the token and component reference. See `SKILL.md` for how to apply it.
-
----
+A black, poster-like portfolio: crimson studio light, a cut-out portrait standing in front of a widely spaced title, tall thin capitals, and one brush-script word at a time. Token and component reference; see `SKILL.md` for how to apply it.
 
 ## 1. Color
 
-| Token | Light | Dark (`html.dark`) | Purpose |
-| --- | --- | --- | --- |
-| `paper` | `#FAF6EF` | `#171310` | Page canvas |
-| `ink` | `#201A15` | `#F5EEE3` | Primary text, borders, dark fills |
-| `amber` | `#B45309` | `#E2953F` | The one accent: primary actions, focus, selection, key links, rules, marks |
-| `amber-deep` | `#8A3F06` | `#C07F31` | Amber hover states and small amber text needing extra contrast |
-| `amber-soft` | `rgba(180, 83, 9, 0.12)` | `rgba(226, 149, 63, 0.25)` | Selected washes, link hover fills |
-| `pine` | `#24473B` | `#24473B` | Inverted surfaces: footer, feature cards |
-| `sand` | `#ECE2CE` | `#262019` | Quiet tinted panels |
-| `line` | `rgba(32, 26, 21, 0.16)` | `rgba(245, 238, 227, 0.16)` | Borders and dividers |
-| `success` | `#2E7D32` | `#86C989` | Real positive states only |
-| `danger` | `#C62828` | `#E78D8D` | Errors and destructive actions only |
-| `cream` | `#FAF6EF` | `#FAF6EF` | Constant: light text on pine surfaces |
+| Token | Value | Purpose |
+| --- | --- | --- |
+| `night` | `#000000` | Page canvas, project boxes |
+| `snow` | `#F7F3F2` | All text, on black and on crimson |
+| `crimson` | `#A50F05` | Fill: buttons, centre of the hero band. Carries `snow` text only |
+| `blood` | `#CC190B` | Display lettering on black, 24px and up only (3:1) |
+| `crimson-deep` | `#7A0A04` | Button hover, band falloff |
+| `ember` | `#FF3B2F` | Small red text, links, rules, marks, and focus on black |
+| `ember-soft` | `rgba(255, 59, 47, 0.18)` | Hover wash on text buttons |
+| `panel` | `#140C0C` | Quiet tinted panels |
+| `line` | `rgba(247, 243, 242, 0.18)` | Borders and dividers |
+| `success` / `danger` | `#86C989` / `#FF9A92` | Real states only, always with an icon or label |
 
-### Usage principles
-
-1. **Two themes, one system.** Dark is the default (warm near-black `#171310`); light flips the page to warm paper via the sun/moon toggle in the nav, which persists the choice and stays in sync across tabs. Pine and cream stay constant — pine surfaces remain dark in both themes. The intro follows the active theme, so it always hands off to a matching page.
-2. **Ink carries everything.** Body, labels, borders, dark fills.
-3. **Amber is rationed.** Primary CTAs, focus rings, selection, results/progress, heading rules, the pulse mark, key-link underlines. Never body text at small sizes without checking contrast; never every icon and border.
-4. **Pine inverts.** Footer and one feature card per page at most. Paper text on pine in light, cream text on pine in dark.
-5. **Depth from borders and space, never shadows.** No soft SaaS elevation, no gradients, no glass.
-
-```css
-:root {
-  --paper: #FAF6EF;
-  --ink: #201A15;
-  --amber: #B45309;
-  --amber-deep: #8A3F06;
-  --amber-soft: rgba(180, 83, 9, 0.12);
-  --pine: #24473B;
-  --sand: #ECE2CE;
-  --line: rgba(32, 26, 21, 0.16);
-  --success: #2E7D32;
-  --danger: #C62828;
-  --focus: #B45309;
-}
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.65;
-}
-```
-
----
+- One theme. There is no light mode.
+- The reds are not interchangeable: `crimson` fills, `blood` is for large lettering, `ember` is for small text. None of them goes on `crimson`.
+- Tokens live in the `@theme` block of `app/globals.css`. `scripts/check-contrast.mjs` keeps its own copy; change both together.
 
 ## 2. Typography
 
 | Role | Font | Usage |
 | --- | --- | --- |
-| Display | Fraunces | Hero, section and card titles, empty states, intro name |
-| Body/UI | Inter | Everything else, including facts (tabular numerals) |
-| Intro code | System monospace stack | Ambient code in the boot intro only — never UI labels |
+| Title | `BladeText` | Hero title and role, intro name. Vector letters drawn for this site, A to Z only, always paired with real text for screen readers |
+| Display | Italiana | About, Skills, Education headings (uppercase), item titles, tool tiles, menu |
+| Caps | Cinzel | Hero intro text, project headings and tiles |
+| Block | Arial | Work experience heading |
+| Marker | Permanent Marker | "About" over Education, "Project work" |
+| Script | Kaushan Script | "personal" over Skills, always `blood` |
+| Body/UI | Poppins | Everything else; tabular numerals for facts |
 
-- Italic is reserved for **one accent word per headline**, in amber.
-- Scale: `12 / 14 / 17 / 20 / 24 / 32 / 44 / 60px`. Body is 17px. Display: hero 44–60, sections 32, cards 20–24.
-- Tight display tracking (`-0.02em`), body measure ≤ 70ch, sentence case, no all-caps labels.
-- No third loaded typeface. Monospace appears only as unloaded system fonts inside the boot intro's decorative code field — never in UI, labels, or body copy.
+- Scale: `12 / 14 / 16 / 20 / 26 / 36 / 48 / 64px`; hero and section titles are fluid with `clamp()`.
+- Italiana is thin: do not use it below 20px, except tool tiles on small phones.
+- Each heading gets at most one red moment, either an accent word or a script word.
+- Body measure stays under 70ch.
 
----
+## 3. Layout
 
-## 3. Spacing and shape
-
-Spacing from the 4px scale; section rhythm from whitespace (`gap-16/20`, generous `py`), not dividers. Radius: `8px` chips and small controls, `12px` buttons and inputs, `18px` panels. Borders are 1px `line`; selected states use amber. Nothing fully round except dots and the pulse mark.
-
----
+- `wrap` sets the page gutter and 76rem maximum. Pages and sections apply it themselves so bands can run edge to edge.
+- `poster` defines `--u`, the unit every hero measure is built from, so the poster keeps its proportions at any width.
+- `band` is the hero's crimson falloff; `sheet` is the diagonal crimson behind project tiles; `hairline` is the thin red divider.
+- `photo-fade` dissolves the foot of a photo into the page.
+- Radii: 4px chips, 6px controls, 10px boxes, 28px project tiles, 64px white panel. No shadows, no glass.
 
 ## 4. Components
 
-- **Button:** primary is amber fill with paper text; secondary is bordered paper; tertiary is an amber-underlined text button; destructive is danger fill. 48px minimum, `hover` darkens or adds border, `active` presses 1px, `disabled` goes sand, `loading` pairs the spinner with text.
-- **Project boxes:** bordered boxes in a responsive grid, area tag in amber-deep, display title, summary, stack chips, result line, "Read case study" affordance with an arrow that nudges on hover. Flat borders, no shadows; the title link stretches over the whole box with the focus ring on the box.
-- **Timeline:** single line, amber nodes, tabular dates. Numbers only where a real sequence exists.
-- **Chips:** small bordered labels; selected is an ink fill **plus** a check mark.
-- **Forms:** visible labels, amber focus border, errors in ink with a danger icon, linked via `aria-invalid` + `aria-describedby`.
-- **Modal:** paper panel, traps and returns focus, Escape closes.
-- **Alerts:** quiet panel with a colored bar, icon, and text label — never color alone.
-- **Tables:** quiet dividers, tabular values; numeric results may add labeled amber bars with the numbers still printed.
+- **Header:** name left, email right, one menu button at every width.
+- **Hero:** spaced red title, crimson band, cut-out portrait whose head breaks into the title, then the role in white and a small-caps intro. The lettering is `aria-hidden`; the `h1` holds her name and role.
+- **BrushPortrait:** cut-out inside `public/art/brush-disc.svg`. Used in Skills and Contact.
+- **Experience:** two stepped artwork panels, one per entry, traced by a thin white line.
+- **Artwork:** `public/art`, drawn by `scripts/make-art.mjs`. Snow line work and `ember` accents over a crimson glow. Decorative, so `alt=""`. Every project needs an `art` file. No invented screenshots or numbers.
+- **Columns:** every two-column section uses equal halves with a 4rem gap, so all sections share one left edge and one centre line. The header uses the same `wrap` gutter.
+- **Recent project:** first entry in `content/projects.ts`, text left, `FlowCard` on the right: stages on a white card, stacked below 80rem.
+- **Toolkit:** dark tiles on a white rounded panel.
+- **Certifications:** hidden until `content/certificates.ts` has entries.
+- **Section heading** (CV page): `title` plus optional `accent` or `script`, left or centred.
+- **Button:** primary is crimson fill with snow text; secondary is bordered; tertiary is an ember-underlined text button; destructive is danger fill with black text. 48px minimum, with hover, active, disabled, and loading states.
+- **Project tiles:** tall rounded black tiles on the crimson sheet, artwork above the text, with a "View project" link beneath that stretches over the tile.
+- **Timeline:** single line, ember nodes, tabular dates.
+- **Chips:** small bordered labels; selected is a snow fill plus a check mark.
+- **Forms:** visible labels, ember focus border, errors linked with `aria-invalid` and `aria-describedby`.
+- **Modal, alerts, tables:** flat and bordered; meaning never by color alone.
 
----
+## 5. Photos
 
-## 5. Motion (GSAP)
+`reeha-hero`, `reeha-skills`, `reeha-education`, and `reeha-contact` are transparent cut-outs; `reeha-contact` and `reeha-about` are black and white. The color photos share one skin tone, corrected for warm indoor light and measured from a daylight photo of the owner (midtone about 212, 161, 140). Match new photos to it. Paths and sizes live in `site.photos`. Crop above the event badge.
 
-One orchestrated moment per page load, everything else answers scroll:
+## 6. Motion (GSAP)
 
-1. **Boot intro** (every full page load, about 4–5 seconds): an ambient field of real, valid code floats at low opacity behind the name, which pops in letter by letter in theme ink; then an amber dot is born on the first letter and victory-laps across the rest under a 1px amber rule; then code dims, the name settles, and the intro fades into the matching page. Skippable via a visible Skip control, backdrop click, or Escape (fast-forwards, never cuts). SSR renders a static poster (revealed pre-paint only when JS runs), so first paint never flashes the homepage and no-JS users never see it. Reduced motion gets a static 300ms fade and auto-exit. Scroll locks during play; focus moves to main on exit. Tune copy and timing in the config at the top of `components/IntroScreen.tsx`.
-2. **Hero** chained after the intro: headline lines rise inside overflow masks, supporting elements fade up staggered.
-3. **Scroll reveals** (`ScrollTrigger.batch`, `once`): short fade with a 14px rise; heading rules draw via `scaleX`.
-4. Hovers are CSS micro-transitions (200ms): arrow nudges, borders darken, fills shift.
+1. **Boot intro** on every full page load, about 4–5 seconds: ambient code, the name letter by letter, the dot lap, the rule. Skippable by button, backdrop, or Escape; static under reduced motion; hidden without JS.
+2. **Hero**, chained after the intro: title and role rise inside masks, the rest fades up.
+3. **Scroll reveals**, once: short fade with a 14px rise.
+4. Hovers are 200ms CSS transitions.
 
-Rules: `useGSAP` with scope, never during SSR, `ctx.revert` cleanup, `gsap.matchMedia` reduced-motion guards rendering the final static state, no markers in production, content always readable with JS disabled (animate *from*, never hide by default).
+Use `useGSAP` with scope, clean up on unmount, and always animate *from* the final state so content reads without JS.
 
----
+## 7. Accessibility (WCAG 2.2 AA)
 
-## 6. Accessibility (WCAG 2.2 AA baseline)
+- Verify pairs with `npm run contrast`.
+- 3px focus ring with offset: `ember` on black, `snow` on crimson.
+- 44px targets, semantic HTML, decorative marks `aria-hidden`, reduced motion honored.
 
-- Text pairs meet AA in both themes (ink on paper/sand, paper on amber/pine, amber on paper, and the dark-theme counterparts). Verify with `npm run contrast`.
-- Amber 3px focus ring with offset everywhere; never removed.
-- Color never the only indicator; form errors programmatically linked; semantic HTML; 44px+ targets; decorative marks `aria-hidden`.
-- Reduced motion respected in CSS and GSAP; meaning preserved statically.
+## 8. Content
 
----
-
-## 7. Content and tone
-
-Plain, specific, confident. Actions say what happens ("View projects", "Download CV"). Errors say what happened and how to recover. Empty states say what is missing and offer one step. Sentence case, active voice, no filler.
-
----
-
-## 8. Anti-patterns
-
-- Cream `#F4EDE0`, teal, handwriting fonts, dashed outlines, pencil shadows, pill controls (retired with Sketch)
-- Navy/slate + blue CTA minimalism; black + acid accents; broadsheet hairlines; gradients, glass, soft shadows
-- ALL-CAPS eyebrows, middle-dot meta strings, em-dash label fragments, monospace UI labels, arrows appended to every link
-- Auto-playing motion beyond the single intro; scroll-jacking, page-level parallax, layout shift (the intro's own ambient drift is the one exception)
-- Teal-style overuse of amber: one accent means one
-
----
+Plain, specific, confident. No invented facts, metrics, or certificates. Empty sections stay hidden.
 
 ## 9. QA checklist
 
-**Visual:** paper canvas, ink text, amber rationed to actions/focus/selection/progress/rules, pine used sparingly, flat bordered surfaces, generous whitespace, Fraunces display with single italic accents, Inter body ≤70ch.
-**Components:** amber primary buttons with all states; project boxes in a grid; cardless timeline; chips with check-marked selection; labeled forms with linked errors; focus-trapping modal; labeled alerts; readable responsive tables.
-**Motion:** boot intro ~4–5s on every load with visible skip, absent without JS and static under reduced motion; hero chained; reveals once; no markers; no layout shift; focus to main on exit.
-**Accessibility:** AA contrast verified by script; visible amber focus; no color-only state; semantic HTML; 44px targets; reduced motion honored; decorative marks hidden.
-**Content:** specific CTAs, recovery-led errors, helpful empty states, no invented facts.
+- Black canvas, snow text, no red text on crimson
+- One red moment per heading; no Italiana below 20px
+- Hero portrait overlaps the title without covering her face or any text a reader needs
+- No horizontal scroll at 375, 768, and 1440px
+- Contrast script and build pass; focus visible everywhere; reduced motion static

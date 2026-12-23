@@ -2,7 +2,8 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { BladeGlyph } from "./BladeText";
 import { markIntroReadyAsync } from "@/lib/introBus";
 
 gsap.registerPlugin(useGSAP);
@@ -13,8 +14,8 @@ gsap.registerPlugin(useGSAP);
    - oncePerSession: true = play once per session (spec); false replays
      on every full page load.
    - snippets: real, valid code only. `typed` snippets must use plain
-     string lines (typing writes raw text). Tone marks: "p" plain ink,
-     "k" amber keyword, "s" pine string. Mobile shows the first 9.
+     string lines (typing writes raw text). Tone marks: "p" plain white,
+     "k" red keyword, "s" dimmed string. Mobile shows the first 9.
    ===================================================================== */
 type Tone = "p" | "k" | "s";
 type CodeLine = string | Array<[string, Tone]>;
@@ -186,7 +187,7 @@ const CONFIG = {
   ] as Snippet[],
 };
 
-const TONE_CLASS: Record<Tone, string> = { p: "", k: "text-amber", s: "text-pine" };
+const TONE_CLASS: Record<Tone, string> = { p: "", k: "text-ember", s: "text-snow/70" };
 
 /* Depth bands for the ambient layer: back is smaller, dimmer, blurred
    and floats gently; front is sharper and travels widest. */
@@ -195,6 +196,11 @@ const DEPTH = [
   { size: [12, 13], opacity: 0.14, blur: "blur-[0.5px]", drift: 90, dur: 15 },
   { size: [13, 15], opacity: 0.22, blur: "", drift: 120, dur: 12 },
 ] as const;
+
+/* Phones show fewer snippets. Done in CSS, never by reading the window
+   width during render: markup that differs from the static HTML fails
+   hydration, and the intro and hero then never play. */
+const MOBILE_SNIPPETS = 9;
 
 function mulberry32(seed: number) {
   return function () {
@@ -206,9 +212,9 @@ function mulberry32(seed: number) {
   };
 }
 /* A cinematic boot intro: an ambient field of real code floats behind
-   the name, which pops in letter by letter; then an amber dot is born
+   the name, which pops in letter by letter; then a red dot is born
    on the first letter and victory-laps across the rest before the
-   amber rule draws. SSR renders a static poster (revealed pre-paint
+   red rule draws. SSR renders a static poster (revealed pre-paint
    only when JS runs, so first paint never flashes the homepage);
    scroll locked while it plays, focus moved to main on exit. */
 export function IntroScreen() {
@@ -225,17 +231,12 @@ export function IntroScreen() {
   const ambientReleaseRef = useRef<(() => void) | undefined>(undefined);
   const overflowRef = useRef<string>("");
   const finished = useRef(false);
-  const isMobile =
-    typeof window !== "undefined" ? window.innerWidth < 640 : false;
 
   /* Seeded scatter: stable across renders, calm zone kept clear
      around the center so the name always stays readable. */
   const placed = useMemo(() => {
     const rand = mulberry32(20261008);
-    const list = isMobile
-      ? CONFIG.snippets.slice(0, 9)
-      : CONFIG.snippets;
-    return list.map((snippet) => {
+    return CONFIG.snippets.map((snippet) => {
       let x = 50;
       let y = 50;
       for (let attempt = 0; attempt < 24; attempt++) {
@@ -245,7 +246,7 @@ export function IntroScreen() {
       }
       return { ...snippet, x, y, depth: Math.floor(rand() * 3) };
     });
-  }, [isMobile]);
+  }, []);
 
   function teardown() {
     if (finished.current) return;
@@ -459,7 +460,7 @@ export function IntroScreen() {
             );
           }
         }
-        /* Amber rule draws once the dot is gone. */
+        /* Red rule draws once the dot is gone. */
         tl.fromTo(
           ruleRef.current,
           { scaleX: 0 },
@@ -619,7 +620,7 @@ export function IntroScreen() {
       id="folio-intro"
       aria-label="Site introduction"
       onClick={skip}
-      className="invisible fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-paper"
+      className="invisible fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-night"
     >
       {/* Ambient code field: decorative, never interactive. */}
       <div
@@ -638,13 +639,14 @@ export function IntroScreen() {
               style={{
                 left: `${snippet.x}%`,
                 top: `${snippet.y}%`,
-                fontSize: `${isMobile ? band.size[0] : band.size[1]}px`,
+                "--size": `${band.size[0]}px`,
+                "--size-sm": `${band.size[1]}px`,
                 opacity: band.opacity,
-              }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 leading-relaxed font-mono will-change-transform select-none ${band.blur}`}
+              } as CSSProperties}
+              className={`${index >= MOBILE_SNIPPETS ? "hidden sm:block" : ""} absolute text-(length:--size) sm:text-(length:--size-sm) -translate-x-1/2 -translate-y-1/2 leading-relaxed font-mono will-change-transform select-none ${band.blur}`}
             >
               <code
-                className="text-ink"
+                className="text-snow"
                 {...(snippet.typed
                   ? { "data-typed": snippet.id }
                   : {})}
@@ -664,7 +666,7 @@ export function IntroScreen() {
               {snippet.typed && (
                 <span
                   data-caret={snippet.id}
-                  className="mt-1 block h-3.5 w-[7px] bg-ink/60"
+                  className="mt-1 block h-3.5 w-[7px] bg-snow/60"
                 />
               )}
             </pre>
@@ -680,22 +682,22 @@ export function IntroScreen() {
             ref={dotRef}
             aria-hidden="true"
             data-dot="true"
-            className="absolute top-0 left-0 h-3 w-3 rounded-full bg-amber will-change-transform"
+            className="absolute top-0 left-0 h-3 w-3 rounded-full bg-crimson will-change-transform"
           />
           <span
             aria-hidden="true"
-            className="relative block overflow-hidden font-display text-[clamp(3.5rem,14vw,8.5rem)] leading-none font-semibold text-ink"
+            className="relative flex gap-[0.24em] overflow-hidden text-[clamp(3.75rem,15vw,9.5rem)] leading-none text-blood"
           >
             {CONFIG.name.split("").map((letter, index) => (
               <span key={index} className="folio-intro-letter inline-block">
-                {letter}
+                <BladeGlyph letter={letter} />
               </span>
             ))}
           </span>
           <span
             ref={ruleRef}
             data-rule="true"
-            className="mt-4 block h-[1px] w-full origin-left bg-amber"
+            className="mt-4 block h-[1px] w-full origin-left bg-crimson"
           />
         </div>
       </div>
@@ -704,7 +706,7 @@ export function IntroScreen() {
         type="button"
         onClick={skip}
         data-skip="true"
-        className="absolute right-5 bottom-5 min-h-[44px] rounded-md border border-line px-4 py-2 text-sm text-ink/80 transition-colors duration-200 hover:border-amber hover:text-amber-deep"
+        className="absolute right-5 bottom-5 min-h-[44px] rounded-md border border-line px-4 py-2 text-sm text-snow/80 transition-colors duration-200 hover:border-ember hover:text-ember"
       >
         Skip intro
       </button>

@@ -8,8 +8,8 @@ export function ResultsTable({ results }: { results: ProjectResult[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="overflow-x-auto rounded-lg border border-line bg-paper">
-        <table className="w-full min-w-[320px] border-collapse text-left text-md text-ink">
+      <div className="overflow-x-auto rounded-lg border border-line bg-night">
+        <table className="w-full min-w-[320px] border-collapse text-left text-md text-snow">
           <caption className="p-4 text-left font-display text-lg font-medium">
             Results
           </caption>
@@ -40,18 +40,18 @@ export function ResultsTable({ results }: { results: ProjectResult[] }) {
         <div
           role="img"
           aria-label={`Chart of results: ${chartable.map((r) => `${r.label}, ${r.display}`).join("; ")}`}
-          className="flex flex-col gap-4 rounded-lg border border-line bg-paper p-6"
+          className="flex flex-col gap-4 rounded-lg border border-line bg-night p-6"
         >
           {chartable.map((result) => (
             <div key={result.label} className="flex flex-col gap-1">
-              <div className="flex items-baseline justify-between gap-4 text-md text-ink">
+              <div className="flex items-baseline justify-between gap-4 text-md text-snow">
                 <span>{result.label}</span>
                 <span className="tnum text-sm">{result.display}</span>
               </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-sand">
+              <div className="h-2.5 overflow-hidden rounded-full bg-panel">
                 <div
                   aria-hidden="true"
-                  className="h-full rounded-full bg-amber"
+                  className="h-full rounded-full bg-crimson"
                   style={{ width: `${Math.max(0, Math.min(100, result.value ?? 0))}%` }}
                 />
               </div>

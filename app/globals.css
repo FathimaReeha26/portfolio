@@ -1,79 +1,102 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: `dark:` variants key off `html.dark`. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Folio design tokens mapped into the Tailwind v4 theme.
-   Source of truth: DESIGN.md. No raw hex in components.
-   `cream` is a theme constant: light text on the pine surfaces,
-   which stay dark in both themes. */
+/* Noir design tokens mapped into the Tailwind v4 theme. Source of
+   truth: DESIGN.md. No raw hex in components. Two reds on purpose:
+   `crimson` is a fill that carries white text, `ember` is the brighter
+   red that stays readable as text and focus on black. */
 @theme {
-  --color-paper: #faf6ef;
-  --color-ink: #201a15;
-  --color-amber: #b45309;
-  --color-amber-deep: #8a3f06;
-  --color-amber-soft: rgba(180, 83, 9, 0.12);
-  --color-pine: #24473b;
-  --color-sand: #ece2ce;
-  --color-line: rgba(32, 26, 21, 0.16);
-  --color-success: #2e7d32;
-  --color-danger: #c62828;
-  --color-focus: #b45309;
-  --color-cream: #faf6ef;
+  --color-night: #000000;
+  --color-snow: #f7f3f2;
+  --color-crimson: #a50f05;
+  --color-crimson-deep: #7a0a04;
+  --color-blood: #cc190b;
+  --color-ember: #ff3b2f;
+  --color-ember-soft: rgba(255, 59, 47, 0.18);
+  --color-panel: #140c0c;
+  --color-line: rgba(247, 243, 242, 0.18);
+  --color-success: #86c989;
+  --color-danger: #ff9a92;
+  --color-focus: #ff3b2f;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  /* System monospace only (no download, no third loaded family):
-     ambient code in the boot intro. */
+  --font-display: "Italiana", Georgia, serif;
+  --font-caps: "Cinzel", Georgia, serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-marker: "Permanent Marker", cursive;
+  --font-block: Arial, Helvetica, sans-serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  /* System monospace only: ambient code in the boot intro. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
   --text-xs: 12px;
   --text-sm: 14px;
-  --text-md: 17px;
+  --text-md: 16px;
   --text-lg: 20px;
-  --text-xl: 24px;
-  --text-2xl: 32px;
-  --text-3xl: 44px;
-  --text-4xl: 60px;
+  --text-xl: 26px;
+  --text-2xl: 36px;
+  --text-3xl: 48px;
+  --text-4xl: 64px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 }
 
 :root {
-  --paper: var(--color-paper);
-  --ink: var(--color-ink);
-  --amber: var(--color-amber);
-  --amber-deep: var(--color-amber-deep);
-  --amber-soft: var(--color-amber-soft);
-  --pine: var(--color-pine);
-  --sand: var(--color-sand);
-  --line: var(--color-line);
-  --success: var(--color-success);
-  --danger: var(--color-danger);
+  --night: var(--color-night);
+  --snow: var(--color-snow);
+  --ember: var(--color-ember);
+  --ember-soft: var(--color-ember-soft);
   --focus: var(--color-focus);
-  --cream: var(--color-cream);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-/* Dark theme: the page flips to warm near-black with lightened
-   amber, success, and danger so every pair still passes `npm run
-   contrast`. Pine and cream stay constant: pine surfaces remain dark
-   in both themes. */
-html.dark {
-  --color-paper: #171310;
-  --color-ink: #f5eee3;
-  --color-amber: #e2953f;
-  --color-amber-deep: #c07f31;
-  --color-amber-soft: rgba(226, 149, 63, 0.25);
-  --color-sand: #262019;
-  --color-line: rgba(245, 238, 227, 0.16);
-  --color-success: #86c989;
-  --color-danger: #e78d8d;
-  --color-focus: #e2953f;
-  color-scheme: dark;
+/* Page gutter. Sections own their width so crimson bands can run
+   edge to edge. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.5rem;
+  @media (width >= 40rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Studio-light crimson, bright in the middle and falling off to the
+   sides, as behind the hero portrait. */
+@utility band {
+  background: radial-gradient(
+    ellipse 62% 190% at 46% 55%,
+    var(--color-crimson) 0%,
+    #930d04 32%,
+    #430502 100%
+  );
+}
+
+/* Diagonal crimson sheet behind the project cards. */
+@utility sheet {
+  background: linear-gradient(118deg, #7a0a04 0%, #5c0a06 35%, #240505 72%, #4a0905 100%);
+}
+
+/* Thin red line that fades out at both ends. */
+@utility hairline {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-crimson) 25%, var(--color-crimson) 75%, transparent);
+}
+
+/* Poster unit: every hero measure is a multiple of it, so the poster
+   keeps its proportions at any width. Phones run a little larger. */
+@utility poster {
+  --u: 1.24vw;
+  @media (width >= 40rem) {
+    --u: min(1vw, 16px);
+  }
+}
+
+/* Photos dissolve into the black page instead of ending in a box. */
+@utility photo-fade {
+  mask-image: linear-gradient(to bottom, #000 66%, transparent 100%);
 }
 
 html {
@@ -88,22 +111,29 @@ html {
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--snow);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 ::selection {
-  background: var(--amber-soft);
+  background: var(--color-crimson);
+  color: var(--snow);
 }
 
-/* Visible keyboard focus everywhere: 3px amber ring with offset.
-   The amber ring passes against both themes — see `npm run contrast`. */
+/* Visible keyboard focus everywhere: 3px red ring with offset;
+   white on crimson surfaces, where red would vanish. */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.band :focus-visible,
+.sheet :focus-visible,
+.bg-crimson :focus-visible {
+  outline-color: var(--snow);
 }
 
 /* #main-content is a programmatic-only focus target (skip link, intro
@@ -122,6 +152,9 @@ body {
 .stretched-link:focus-visible::after {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+.sheet .stretched-link:focus-visible::after {
+  outline-color: var(--snow);
 }
 
 /* Intro overlay: rendered in SSR as a static poster so first paint
@@ -160,11 +193,6 @@ a,
 button:disabled,
 a[aria-disabled="true"] {
   cursor: not-allowed;
-}
-
-/* Display type: tight, confident headlines. */
-.font-display {
-  letter-spacing: -0.02em;
 }
 
 /* Tabular numerals for facts, dates, metrics. */

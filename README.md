@@ -1,9 +1,9 @@
-# Portfolio — Sketch style
+# Portfolio — Noir style
 
 Personal portfolio site for a computer science graduate student, built in
-the **Sketch** design system (warm cream paper, dashed pencil outlines,
-offset pencil shadows, pill controls, handwritten type, one teal marker
-accent). Next.js (App Router) + TypeScript + Tailwind CSS, statically
+the **Noir** design system (black canvas, crimson studio-light bands, a
+cut-out portrait over a widely spaced title, thin display capitals, red
+brush-script accents). Next.js (App Router) + TypeScript + Tailwind CSS, statically
 exported so it deploys to Vercel or GitHub Pages with no server.
 
 Visual source of truth: `DESIGN.md` (tokens, components, QA) and
@@ -37,11 +37,12 @@ never requires touching components.
 
 | File | What to fill in |
 | --- | --- |
-| `content/site.ts` | Name, tagline, degree, school, bio, currently-list, email, socials, CV link |
+| `content/site.ts` | Portrait photos, name, tagline, degree, school, bio, currently-list, email, socials, CV link |
 | `content/projects.ts` | 3–6 projects: summary, problem, approach, role, stack, outcome, architecture stages, results, learnings, links |
 | `content/experience.ts` | Internships, RA/TA roles with impact bullets |
 | `content/education.ts` | Degrees and relevant coursework |
 | `content/publications.ts` | Real citations only. The Research section renders only when this list is non-empty |
+| `content/certificates.ts` | Certificate scans. The section shows only when this list is non-empty |
 | `content/skills.ts` | Grouped skills plus awards/talks/open source |
 
 ## How to add a project
@@ -53,11 +54,19 @@ never requires touching components.
 3. `areas` picks the home-page filter chips: `"ML"`, `"Systems"`,
    `"Web"`, `"Research"`.
 4. `architecture` is an array of columns; each column lists stage boxes,
-   drawn left-to-right with pencil arrows.
+   drawn left-to-right with red arrows.
 5. `results` renders as a table; entries with a numeric `value` (0–100)
    also get a labeled bar in the chart. Omit `value` for text-only results.
 6. Run `npm run build` — the new page at `/projects/<slug>` is generated
    automatically, and `sitemap.xml` picks it up.
+
+## Photos
+
+Portraits live in `public/photos/` and are listed in `site.photos` in
+`content/site.ts`. All portraits except About must be
+cut-outs with a transparent background. Artwork in `public/art` is drawn by
+`node scripts/make-art.mjs`. When replacing one, update its width
+and height too.
 
 ## CV downloads
 
@@ -108,16 +117,10 @@ scores, runtime console errors, and visual responsive checks at
 375/768/1024/1440px were not run here — verify them in a browser before
 announcing the site. See the QA checklists in `DESIGN.md` and `SKILL.md`.
 
-## Decisions where Sketch overrode other guidance
+## Design history
 
-- The `ui-ux-pro-max` skill's generated system suggested Brutalism, a blue
-  accent, and Caveat/Quicksand type. Rejected everywhere: pills, pencil
-  shadows, teal marker, and Delicious Handrawn + JetBrains Mono per
-  `DESIGN.md`. Adopted only style-neutral guidance (page pattern,
-  breakpoints, a11y priorities, SSG practices).
-- Focus is a double pencil stroke (3px teal outline + 3px ink outer ring)
-  instead of teal alone, because teal measures 2.41:1 on cream. The ink
-  ring carries the WCAG 2.2 AA indicator; `DESIGN.md` explicitly asks for
-  contrast to be verified and adjusted rather than guessed.
-- `next dev` auto-appends a managed `nextjs-agent-rules` block to
-  `AGENTS.md`. It is kept as-is; project rules live outside its markers.
+Sketch (launch), then Folio (warm paper and amber, with a light/dark
+toggle), then Noir (current, black only). Rules live in `DESIGN.md`.
+
+`next dev` auto-appends a managed `nextjs-agent-rules` block to
+`AGENTS.md`. It is kept as-is; project rules live outside its markers.

@@ -18,6 +18,12 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+/* Skills in prose, for the home page. */
+export const skillsText: string[] = [
+  "I have strong programming skills in Python and Java, along with SQL and data structures and algorithms. My interests are artificial intelligence, machine learning, and real-time health monitoring.",
+  "My toolkit includes VS Code and GitHub for everyday development, Arduino IDE for embedded work, OpenCode, and Canva for design. I bring teamwork, problem solving, and clear communication to the projects I join.",
+];
+
 export const awards: string[] = [
   "Hackathon Participant",
   "Active EMBED Club Member",

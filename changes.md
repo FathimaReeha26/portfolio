@@ -5,6 +5,13 @@ that is in the working tree but not committed yet.
 
 ## Unreleased
 
+- Redesign: Noir replaces Folio. Black canvas, crimson bands, poster hero with a cut-out portrait, hand-drawn blade lettering, new type (Italiana, Cinzel, Kaushan Script, Permanent Marker, Poppins).
+- Added portraits in `public/photos/`, plus Skills, Education, Recent project, and Toolkit sections on the home page. Certifications section ready in `content/certificates.ts`, hidden while empty.
+- Retouched all portraits (clean edges, neutral skin tone, matched light), drew artwork for projects and experience, and aligned every section to one grid.
+- Fixed the home page staying blank on phones: the intro rendered different markup from the static HTML.
+- Removed the light theme and its toggle (`components/ThemeToggle.tsx`, `lib/theme.tsx`).
+- `DESIGN.md`, `SKILL.md`, and the `AGENTS.md` rules rewritten to match.
+
 - Added GSAP animation dependencies (`gsap`, `@gsap/react`).
 - Added intro screen: `components/IntroScreen.tsx` with `lib/introBus.ts` event bus.
 - Reworked control components (`Button`, `Card`, `Chip`, `Input`, `Spinner`, `Textarea`) and trimmed `app/globals.css`.

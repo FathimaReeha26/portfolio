@@ -1,49 +1,34 @@
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
-import { Chip } from "./Chip";
 
-/* Project box: area, title, summary, stack, and result in a bordered
-   box. The title link stretches over the whole box; the "Read case
-   study" row is a visual affordance pointing at the same place. */
+/* Tall rounded tile, artwork above the text, with the "View project" link centred beneath it.
+   The link stretches over the tile, so the whole card is clickable. */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative flex h-full flex-col gap-3 rounded-lg border border-line bg-paper p-6 transition-colors duration-200 hover:border-amber sm:p-7">
-      <p className="text-sm font-semibold text-amber-deep">
-        {project.areas.join(", ")}
-      </p>
-      <h3 className="font-display text-xl font-medium text-ink transition-colors duration-200 group-hover:text-amber-deep sm:text-2xl">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="stretched-link after:absolute after:inset-0 after:rounded-lg after:z-10"
-        >
-          {project.title}
-        </Link>
-      </h3>
-      <p className="text-md text-ink">{project.summary}</p>
-      {project.stack.length > 0 && (
-        <ul aria-label="Technologies used" className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <li key={tech}>
-              <Chip>{tech}</Chip>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="tnum text-sm text-ink">
-        <span className="font-semibold">Result:</span> {project.outcome}
-      </p>
-      <span
-        aria-hidden="true"
-        className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-2 text-md font-semibold text-ink"
+    <article className="group relative flex h-full flex-col items-center gap-3">
+      <div className="flex w-full flex-1 flex-col overflow-hidden rounded-[1.75rem] bg-night transition-colors duration-200 group-hover:bg-panel">
+        <div className="aspect-[5/4] w-full overflow-hidden">
+          <Image
+            src={project.art}
+            width={400}
+            height={320}
+            alt=""
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+          />
+        </div>
+        <div className="flex flex-1 flex-col gap-3 p-6">
+          <p className="text-sm font-semibold text-ember">{project.areas.join(", ")}</p>
+          <h3 className="font-caps text-lg leading-snug text-balance text-snow uppercase">{project.title}</h3>
+          <p className="text-sm leading-relaxed text-snow/85">{project.summary}</p>
+        </div>
+      </div>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="stretched-link inline-flex min-h-[44px] items-center font-caps text-md text-snow underline underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[1.75rem]"
       >
-        Read case study
-        <ArrowRight
-          aria-hidden="true"
-          size={18}
-          className="text-amber transition-transform duration-200 group-hover:translate-x-1"
-        />
-      </span>
+        View project<span className="sr-only">: {project.title}</span>
+      </Link>
     </article>
   );
 }

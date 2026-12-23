@@ -2,17 +2,17 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import Image from "next/image";
 import { useRef } from "react";
 import { onIntroReady } from "@/lib/introBus";
 import { site } from "@/content/site";
-import { Button } from "./Button";
+import { BladeGlyph, BladeText } from "./BladeText";
 
 gsap.registerPlugin(useGSAP);
 
-/* Editorial hero: facts line, oversized name headline, supporting
-   line, two actions. The headline rises inside an overflow mask once
-   the intro finishes (immediately when the intro is skipped);
-   everything is statically readable without JavaScript or motion. */
+/* Poster hero. The title and name rise inside overflow masks once the
+   intro finishes (immediately when the intro is skipped); everything
+   is statically readable without JavaScript or motion. */
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
 
@@ -59,48 +59,46 @@ export function Hero() {
     { scope: rootRef }
   );
 
+  const { hero } = site.photos;
+
   return (
-    <section
-      ref={rootRef}
-      aria-labelledby="hero-heading"
-      className="flex flex-col gap-6 py-12 sm:py-16"
-    >
-      <p className="folio-hero-fade text-sm text-ink/70">
-        {site.degree}, {site.school}, Class of {site.graduation}
-      </p>
-      <h1
-        id="hero-heading"
-        className="font-display text-4xl leading-[1.05] font-medium text-ink sm:text-3xl lg:text-4xl"
-      >
-        <span className="block overflow-hidden pb-1">
-          <span className="folio-hero-line block">{site.name}</span>
-        </span>
+    <section ref={rootRef} aria-labelledby="hero-heading" className="poster">
+      <h1 id="hero-heading" className="sr-only">
+        {site.name}, {site.role}
       </h1>
-      <p className="folio-hero-fade max-w-xl text-lg text-ink">
-        {site.supportingLine}
-      </p>
-      <div className="folio-hero-fade flex flex-wrap items-center gap-3">
-        <a
-          href="#projects"
-          onClick={(e) => {
-            const el = document.getElementById("projects");
-            if (el) {
-              e.preventDefault();
-              el.scrollIntoView({ behavior: "smooth" });
-              history.pushState(null, "", "#projects");
-            }
-          }}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-amber px-6 py-3 text-md font-semibold text-paper transition-colors duration-200 hover:bg-amber-deep active:translate-y-px focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-amber cursor-pointer"
-        >
-          View projects
-        </a>
-        <a
-          href={site.cvHref}
-          download="Fathima_Reeha_CV.pdf"
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-line bg-paper px-6 py-3 text-md font-semibold text-ink transition-colors duration-200 hover:border-ink"
-        >
-          Download CV
-        </a>
+
+      {/* Poster: spaced title, crimson band, and the portrait standing in
+          the band with her head breaking into the title. */}
+      <div className="relative pt-[calc(2.5*var(--u))]">
+        <div aria-hidden="true" className="mx-auto w-[calc(74*var(--u))] overflow-hidden">
+          <div className="folio-hero-line flex justify-between text-[calc(10*var(--u))] text-blood">
+            {"PORTFOLIO".split("").map((letter, index) => (
+              <BladeGlyph key={index} letter={letter} />
+            ))}
+          </div>
+        </div>
+        <div className="band mt-[calc(5.6*var(--u))] h-[calc(30.7*var(--u))]" />
+        <Image
+          src={hero.src}
+          width={hero.width}
+          height={hero.height}
+          alt={`Portrait of ${site.shortName}`}
+          loading="eager"
+          fetchPriority="high"
+          className="folio-hero-fade pointer-events-none absolute bottom-0 left-1/2 h-[calc(41*var(--u))] w-auto max-w-none -translate-x-1/2"
+        />
+      </div>
+
+      <div className="flex flex-col items-center px-6 pt-[calc(3*var(--u))] text-center">
+        <div aria-hidden="true" className="w-full max-w-[calc(68*var(--u))] overflow-hidden">
+          <div className="folio-hero-line text-snow">
+            <BladeText text={site.role} className="w-full" />
+          </div>
+        </div>
+        <div className="folio-hero-fade mt-[calc(3.5*var(--u))] flex max-w-2xl flex-col gap-3 text-balance text-snow">
+          <p className="font-caps text-lg leading-snug sm:text-xl">{site.heroLine}</p>
+          <p className="text-sm text-snow/85 sm:text-md">{site.supportingLine}</p>
+        </div>
       </div>
     </section>
   );
