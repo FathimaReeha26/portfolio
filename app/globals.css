@@ -86,11 +86,20 @@
 }
 
 /* Poster unit: every hero measure is a multiple of it, so the poster
-   keeps its proportions at any width. Phones run a little larger. */
+   keeps its proportions at any width. Phones run a little larger. The
+   height limit keeps the role on the first screen of a short laptop. */
 @utility poster {
   --u: 1.24vw;
   @media (width >= 40rem) {
-    --u: min(1vw, 16px);
+    --u: max(6.5px, min(1vw, 1.4svh, 16px));
+  }
+}
+
+/* Picture that must fit on one screen: `--ratio` is width over height.
+   Beside text, it never grows taller than the space under the header. */
+@utility fit-screen {
+  @media (width >= 48rem) {
+    max-width: max(16rem, calc((100svh - 8rem) * var(--ratio, 1)));
   }
 }
 

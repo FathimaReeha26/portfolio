@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
    the disc and lifts the figure. */
 export function BrushPortrait({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative aspect-square w-full ${className}`}>
+    <div className={`fit-screen relative mx-auto aspect-square w-full ${className}`}>
       <Image
         src="/art/brush-disc.svg"
         width={500}

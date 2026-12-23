@@ -59,7 +59,7 @@ function About() {
       aria-labelledby="about-heading"
       className="wrap grid scroll-mt-20 items-center gap-10 md:grid-cols-2 md:gap-16"
     >
-      <Reveal kind="wipe" className="overflow-hidden">
+      <Reveal kind="wipe" className="fit-screen mx-auto w-full overflow-hidden [--ratio:0.873]">
         <Art
           name="avatar-about"
           width={440}
@@ -102,7 +102,8 @@ function Skills() {
           ))}
         </Reveal>
         <Reveal kind="disc">
-          <BrushPortrait className="mx-auto max-w-lg">
+          <div className="mx-auto max-w-lg">
+          <BrushPortrait>
             <Image
               src={site.photos.skills.src}
               width={site.photos.skills.width}
@@ -111,6 +112,7 @@ function Skills() {
               className="h-[92%] w-auto max-w-none"
             />
           </BrushPortrait>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -131,7 +133,7 @@ function Education() {
             width={560}
             height={524}
             alt={`Illustration of ${site.shortName} in a graduation cap`}
-            className="photo-fade w-full"
+            className="photo-fade fit-screen w-full [--ratio:1.069]"
           />
         </Reveal>
         {/* The title crosses the figure's dark clothing, never her face. */}
@@ -192,7 +194,8 @@ function Experience() {
       className="wrap grid scroll-mt-20 items-center gap-12 md:grid-cols-2 md:gap-16"
     >
       {/* Two stepped panels, one per entry, traced by a thin white line. */}
-      <div className="relative mx-auto aspect-[5/6] w-full max-w-lg md:mx-0">
+      <div className="mx-auto w-full max-w-lg md:mx-0">
+      <div className="fit-screen relative mx-auto aspect-[5/6] w-full [--ratio:0.833]">
         <Reveal kind="draw" className="absolute inset-0">
           <svg
             aria-hidden="true"
@@ -215,6 +218,7 @@ function Experience() {
             <Art name="hackathon" width={336} height={410} className="h-full w-full object-cover" />
           </Reveal>
         </div>
+      </div>
       </div>
       <Reveal>
         <h2

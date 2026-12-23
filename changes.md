@@ -8,6 +8,7 @@ that is in the working tree but not committed yet.
 - Redesign: Noir replaces Folio. Black canvas, crimson bands, poster hero with a cut-out portrait, hand-drawn blade lettering, new type (Italiana, Cinzel, Kaushan Script, Permanent Marker, Poppins).
 - Added portraits in `public/photos/`, plus Skills, Education, Recent project, and Toolkit sections on the home page. Certifications section ready in `content/certificates.ts`, hidden while empty.
 - Retouched all portraits (clean edges, neutral skin tone, matched light), drew artwork for projects and experience, and aligned every section to one grid.
+- The hero and pictures now fit the height of a 1080p laptop screen, and artwork that fails to load is tried again.
 - New boot intro: the name is cut in two and the screen splits open. Motion added to every section, the artwork, and the header, with a site-wide pause switch.
 - System design is now a numbered wire of steps with icons, and Tools and skills is three cards with an icon for each skill.
 - Drawn avatars replace the photos in About, Education, and Contact.

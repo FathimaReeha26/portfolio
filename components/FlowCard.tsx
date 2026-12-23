@@ -23,7 +23,7 @@ const icons: Record<string, LucideIcon> = {
 export function FlowCard({ stages, notes = {} }: { stages: string[][]; notes?: Record<string, string> }) {
   const steps = stages.flat();
   return (
-    <ol className="sheet-glow rounded-[1.75rem] border border-line p-5 sm:p-8">
+    <ol className="sheet-glow rounded-[1.75rem] border border-line p-5 sm:p-8 [@media(max-height:760px)]:md:py-5">
       {steps.map((label, index) => {
         const Icon = icons[label] ?? Circle;
         const delay = { animationDelay: `${index * 0.5}s` };
@@ -31,7 +31,7 @@ export function FlowCard({ stages, notes = {} }: { stages: string[][]; notes?: R
           <li
             key={label}
             data-item=""
-            className="relative grid grid-cols-[3.5rem_1fr_auto] items-start gap-4 pb-6 last:pb-0 sm:gap-6"
+            className="relative grid grid-cols-[3.5rem_1fr_auto] items-start gap-4 pb-6 last:pb-0 sm:gap-6 [@media(max-height:760px)]:md:pb-3"
           >
             {index < steps.length - 1 && (
               <span aria-hidden="true" className="absolute top-7 bottom-0 left-7 w-0.5 -translate-x-1/2 overflow-hidden bg-crimson">
